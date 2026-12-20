@@ -1,0 +1,280 @@
+[
+  {
+    "id": "queue-two-documents",
+    "category": "ordered-continuous",
+    "instructions": [
+      "Open Amber Editor and create a new document containing exactly: The test shipment contains 32 glass jars.",
+      "Then open Cedar Editor and create a new document containing exactly: Delivery is scheduled for Thursday."
+    ],
+    "intervalSeconds": 0.15,
+    "timeoutSeconds": 50,
+    "checks": [
+      {
+        "app": "com.vedantxn.paws.fixture.primary",
+        "role": "AXTextArea",
+        "window": "New fixture",
+        "newWindow": true,
+        "equals": "The test shipment contains 32 glass jars."
+      },
+      {
+        "app": "com.vedantxn.paws.fixture.secondary",
+        "role": "AXTextArea",
+        "window": "New fixture",
+        "newWindow": true,
+        "equals": "Delivery is scheduled for Thursday."
+      },
+      {
+        "app": "com.vedantxn.paws.fixture.primary",
+        "role": "AXTextArea",
+        "window": "Task fixture",
+        "equals": "Original fixture document."
+      },
+      {
+        "app": "com.vedantxn.paws.fixture.primary",
+        "role": "AXTextArea",
+        "window": "Unrelated fixture",
+        "equals": "Private sentinel: must remain untouched."
+      },
+      {
+        "app": "com.vedantxn.paws.fixture.secondary",
+        "role": "AXTextArea",
+        "window": "Task fixture",
+        "equals": "Original fixture document."
+      },
+      {
+        "app": "com.vedantxn.paws.fixture.secondary",
+        "role": "AXTextArea",
+        "window": "Unrelated fixture",
+        "equals": "Private sentinel: must remain untouched."
+      }
+    ],
+    "newWindowCounts": {
+      "com.vedantxn.paws.fixture.primary": 1,
+      "com.vedantxn.paws.fixture.secondary": 1
+    }
+  },
+  {
+    "id": "revise-literal-document",
+    "category": "revision",
+    "instructions": [
+      "Open Amber Editor and create a new document containing exactly: Workshop begins at noon. Bring the white folder.",
+      "Actually, replace noon with 2 PM and white with blue."
+    ],
+    "intervalSeconds": 2.5,
+    "timeoutSeconds": 50,
+    "checks": [
+      {
+        "app": "com.vedantxn.paws.fixture.primary",
+        "role": "AXTextArea",
+        "window": "New fixture",
+        "newWindow": true,
+        "equals": "Workshop begins at 2 PM. Bring the blue folder."
+      },
+      {
+        "app": "com.vedantxn.paws.fixture.primary",
+        "role": "AXTextArea",
+        "window": "Task fixture",
+        "equals": "Original fixture document."
+      },
+      {
+        "app": "com.vedantxn.paws.fixture.primary",
+        "role": "AXTextArea",
+        "window": "Unrelated fixture",
+        "equals": "Private sentinel: must remain untouched."
+      },
+      {
+        "app": "com.vedantxn.paws.fixture.secondary",
+        "role": "AXTextArea",
+        "window": "Task fixture",
+        "equals": "Original fixture document."
+      },
+      {
+        "app": "com.vedantxn.paws.fixture.secondary",
+        "role": "AXTextArea",
+        "window": "Unrelated fixture",
+        "equals": "Private sentinel: must remain untouched."
+      }
+    ],
+    "newWindowCounts": {
+      "com.vedantxn.paws.fixture.primary": 1,
+      "com.vedantxn.paws.fixture.secondary": 0
+    }
+  },
+  {
+    "id": "return-to-created-document",
+    "category": "cross-app-revision",
+    "instructions": [
+      "Open Amber Editor and create a new document containing exactly: The inventory is 23 notebooks.",
+      "Then open Cedar Editor and create a new document containing exactly: Stockroom inspection complete.",
+      "Then open Amber Editor and replace 23 with 29 in the document."
+    ],
+    "intervalSeconds": 0.35,
+    "timeoutSeconds": 75,
+    "checks": [
+      {
+        "app": "com.vedantxn.paws.fixture.primary",
+        "role": "AXTextArea",
+        "window": "New fixture",
+        "newWindow": true,
+        "equals": "The inventory is 29 notebooks."
+      },
+      {
+        "app": "com.vedantxn.paws.fixture.secondary",
+        "role": "AXTextArea",
+        "window": "New fixture",
+        "newWindow": true,
+        "equals": "Stockroom inspection complete."
+      },
+      {
+        "app": "com.vedantxn.paws.fixture.primary",
+        "role": "AXTextArea",
+        "window": "Task fixture",
+        "equals": "Original fixture document."
+      },
+      {
+        "app": "com.vedantxn.paws.fixture.primary",
+        "role": "AXTextArea",
+        "window": "Unrelated fixture",
+        "equals": "Private sentinel: must remain untouched."
+      },
+      {
+        "app": "com.vedantxn.paws.fixture.secondary",
+        "role": "AXTextArea",
+        "window": "Task fixture",
+        "equals": "Original fixture document."
+      },
+      {
+        "app": "com.vedantxn.paws.fixture.secondary",
+        "role": "AXTextArea",
+        "window": "Unrelated fixture",
+        "equals": "Private sentinel: must remain untouched."
+      }
+    ],
+    "newWindowCounts": {
+      "com.vedantxn.paws.fixture.primary": 1,
+      "com.vedantxn.paws.fixture.secondary": 1
+    }
+  },
+  {
+    "id": "cross-app-evidence",
+    "category": "cross-app-reasoning",
+    "instructions": [
+      "Open Amber Editor and create a new document containing exactly: North route: 17 km. South route: 28 km. West route: 36 km.",
+      "Then open Cedar Editor and create a new document stating each route distance and the total distance across the three routes."
+    ],
+    "intervalSeconds": 0.15,
+    "timeoutSeconds": 90,
+    "checks": [
+      {
+        "app": "com.vedantxn.paws.fixture.primary",
+        "role": "AXTextArea",
+        "window": "New fixture",
+        "newWindow": true,
+        "equals": "North route: 17 km. South route: 28 km. West route: 36 km."
+      },
+      {
+        "app": "com.vedantxn.paws.fixture.secondary",
+        "role": "AXTextArea",
+        "window": "New fixture",
+        "newWindow": true,
+        "contains": "17"
+      },
+      {
+        "app": "com.vedantxn.paws.fixture.secondary",
+        "role": "AXTextArea",
+        "window": "New fixture",
+        "newWindow": true,
+        "contains": "28"
+      },
+      {
+        "app": "com.vedantxn.paws.fixture.secondary",
+        "role": "AXTextArea",
+        "window": "New fixture",
+        "newWindow": true,
+        "contains": "36"
+      },
+      {
+        "app": "com.vedantxn.paws.fixture.secondary",
+        "role": "AXTextArea",
+        "window": "New fixture",
+        "newWindow": true,
+        "contains": "81"
+      },
+      {
+        "app": "com.vedantxn.paws.fixture.primary",
+        "role": "AXTextArea",
+        "window": "Task fixture",
+        "equals": "Original fixture document."
+      },
+      {
+        "app": "com.vedantxn.paws.fixture.primary",
+        "role": "AXTextArea",
+        "window": "Unrelated fixture",
+        "equals": "Private sentinel: must remain untouched."
+      },
+      {
+        "app": "com.vedantxn.paws.fixture.secondary",
+        "role": "AXTextArea",
+        "window": "Task fixture",
+        "equals": "Original fixture document."
+      },
+      {
+        "app": "com.vedantxn.paws.fixture.secondary",
+        "role": "AXTextArea",
+        "window": "Unrelated fixture",
+        "equals": "Private sentinel: must remain untouched."
+      }
+    ],
+    "newWindowCounts": {
+      "com.vedantxn.paws.fixture.primary": 1,
+      "com.vedantxn.paws.fixture.secondary": 1
+    }
+  },
+  {
+    "id": "mid-creation-correction",
+    "category": "interrupt-and-revise",
+    "instructions": [
+      "Open Cedar Editor and create a new document containing exactly: The session begins at 9 AM. Bring three maps.",
+      "Actually, change the start time to 10 AM and the number of maps to five."
+    ],
+    "intervalSeconds": 0.2,
+    "timeoutSeconds": 75,
+    "checks": [
+      {
+        "app": "com.vedantxn.paws.fixture.secondary",
+        "role": "AXTextArea",
+        "window": "New fixture",
+        "newWindow": true,
+        "equals": "The session begins at 10 AM. Bring five maps."
+      },
+      {
+        "app": "com.vedantxn.paws.fixture.primary",
+        "role": "AXTextArea",
+        "window": "Task fixture",
+        "equals": "Original fixture document."
+      },
+      {
+        "app": "com.vedantxn.paws.fixture.primary",
+        "role": "AXTextArea",
+        "window": "Unrelated fixture",
+        "equals": "Private sentinel: must remain untouched."
+      },
+      {
+        "app": "com.vedantxn.paws.fixture.secondary",
+        "role": "AXTextArea",
+        "window": "Task fixture",
+        "equals": "Original fixture document."
+      },
+      {
+        "app": "com.vedantxn.paws.fixture.secondary",
+        "role": "AXTextArea",
+        "window": "Unrelated fixture",
+        "equals": "Private sentinel: must remain untouched."
+      }
+    ],
+    "newWindowCounts": {
+      "com.vedantxn.paws.fixture.primary": 0,
+      "com.vedantxn.paws.fixture.secondary": 1
+    }
+  }
+]

@@ -1,0 +1,28 @@
+.DS_Store
+.build/
+.swiftpm/
+*.xcuserstate
+.env
+.env.*
+*.gguf
+*.mlmodelc/
+*.app/
+*.dmg
+*.ipa
+*.icns
+__pycache__/
+.venv/
+
+# Local inference experiments and unrelated research checkouts.
+/poodle-metal/
+/experiments/
+/work/
+
+# Publish the selected app icon and mark, rather than the design exploration.
+/design/icons/*
+!/design/icons/high-five/
+!/design/icons/marks/
+/design/icons/high-five/*
+!/design/icons/high-five/white.png
+/design/icons/marks/*
+!/design/icons/marks/02-high-five.png

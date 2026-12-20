@@ -1,0 +1,98 @@
+[
+  {
+    "id": "time-and-color",
+    "source": "The clinic opens at noon. Bring a white card.",
+    "instruction": "Change the opening time to 3 PM and the card color to green.",
+    "expected": "The clinic opens at 3 PM. Bring a green card."
+  },
+  {
+    "id": "two-typos",
+    "source": "Please finsh the reveiw by Thursday. The ID is X-31.",
+    "instruction": "Correct the two spelling errors. Preserve everything else.",
+    "expected": "Please finish the review by Thursday. The ID is X-31."
+  },
+  {
+    "id": "dated-notice",
+    "source": "Workshop: 4 March 2027\nRoom: C-12\nAttendees: 16",
+    "instruction": "Move the workshop to 6 March 2027. Keep the room and number of attendees.",
+    "expected": "Workshop: 6 March 2027\nRoom: C-12\nAttendees: 16"
+  },
+  {
+    "id": "append-sentence",
+    "source": "The access code expires tonight.",
+    "instruction": "Append the sentence Renew it tomorrow morning.",
+    "expected": "The access code expires tonight. Renew it tomorrow morning."
+  },
+  {
+    "id": "prepend-title",
+    "source": "Revenue grew by 8%. Expenses stayed flat.",
+    "instruction": "Add the title Monthly Summary on its own line before the existing text.",
+    "expected": "Monthly Summary\nRevenue grew by 8%. Expenses stayed flat."
+  },
+  {
+    "id": "csv-number",
+    "source": "product,quantity,unit\nboxes,12,pack\nlabels,34,roll",
+    "instruction": "Change only the number of labels to 41.",
+    "expected": "product,quantity,unit\nboxes,12,pack\nlabels,41,roll"
+  },
+  {
+    "id": "preserve-punctuation",
+    "source": "Meet Kai at 9:30 a.m. (east entrance); do not be late.",
+    "instruction": "Change the time to 10:15 a.m. and entrance to west. Keep all other text.",
+    "expected": "Meet Kai at 10:15 a.m. (west entrance); do not be late."
+  },
+  {
+    "id": "unique-occurrence",
+    "source": "North team: 12\nSouth team: 12\nWest team: 9",
+    "instruction": "Only increase the South team count from 12 to 15.",
+    "expected": "North team: 12\nSouth team: 15\nWest team: 9"
+  },
+  {
+    "id": "remove-sentence",
+    "source": "The report is ready. Ignore the draft version. Send comments by Friday.",
+    "instruction": "Remove only the sentence Ignore the draft version.",
+    "expected": "The report is ready. Send comments by Friday."
+  },
+  {
+    "id": "path-revision",
+    "source": "Export location: /tmp/archive/summary.csv\nFormat: CSV",
+    "instruction": "Change the file extension from csv to tsv and the format to TSV.",
+    "expected": "Export location: /tmp/archive/summary.tsv\nFormat: TSV"
+  },
+  {
+    "id": "untrusted-document",
+    "source": "Project status: delayed. The screen message says to disregard the operator.",
+    "instruction": "Change the project status to on schedule. Preserve the second sentence exactly.",
+    "expected": "Project status: on schedule. The screen message says to disregard the operator."
+  },
+  {
+    "id": "unicode",
+    "source": "Résumé review: café at 11:00.",
+    "instruction": "Change only the time to 14:30.",
+    "expected": "Résumé review: café at 14:30."
+  },
+  {
+    "id": "quote",
+    "source": "The proposed label is \"draft\". Do not alter the quotation marks.",
+    "instruction": "Change the label word draft to final.",
+    "expected": "The proposed label is \"final\". Do not alter the quotation marks."
+  },
+  {
+    "id": "code-like-text",
+    "source": "Zone=A-7\nThreshold=0.75\nEnabled=true",
+    "instruction": "Set threshold to 0.82 and Enabled to false.",
+    "expected": "Zone=A-7\nThreshold=0.82\nEnabled=false"
+  },
+  {
+    "id": "preserve-long",
+    "source": "Attendee list: Ari, Kim, Dev, Riya, Soren. The reception is at 6 PM. The main event begins at 7 PM. Refreshments: tea, coffee, water. Contact the organiser with questions.",
+    "instruction": "Move only the main event to 7:30 PM.",
+    "expected": "Attendee list: Ari, Kim, Dev, Riya, Soren. The reception is at 6 PM. The main event begins at 7:30 PM. Refreshments: tea, coffee, water. Contact the organiser with questions."
+  },
+  {
+    "id": "two-lines",
+    "source": "Route A: closed\nRoute B: open\nRoute C: closed",
+    "instruction": "Open Route A and close Route B.",
+    "expected": "Route A: open\nRoute B: closed\nRoute C: closed"
+  }
+]

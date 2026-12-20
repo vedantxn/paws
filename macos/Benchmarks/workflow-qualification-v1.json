@@ -1,0 +1,6732 @@
+[
+  {
+    "id": "calculate-report-01",
+    "category": "calculate-report",
+    "instructions": [
+      "Open Calculator and calculate 50 plus 17.",
+      "Then open TextEdit and create a new document mentioning the original calculation and the result."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "Calculator",
+        "field": "display",
+        "expected": "67",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "50",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "17",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "67",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "calculate-sheet-01",
+    "category": "calculate-sheet",
+    "instructions": [
+      "Open Calculator and calculate 50 plus 17.",
+      "Then open Numbers and create a blank spreadsheet with First in A1, Second in B1, Total in C1. Put the two original numbers and their calculated total in row 2."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "Calculator",
+        "field": "display",
+        "expected": "67",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A1",
+        "expected": "First",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B1",
+        "expected": "Second",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "C1",
+        "expected": "Total",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A2",
+        "expected": "50",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B2",
+        "expected": "17",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "C2",
+        "expected": "67",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "document-analysis-01",
+    "category": "document-analysis",
+    "instructions": [
+      "Open TextEdit and create a new document containing exactly: Harbor north: 50 km. Harbor east: 17 km. Harbor west: 46 km.",
+      "Then open Pages and create a new document listing the three distances and their total."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Harbor north: 50 km. Harbor east: 17 km. Harbor west: 46 km.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "50",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "17",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "46",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "113",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "sheet-analysis-01",
+    "category": "sheet-analysis",
+    "instructions": [
+      "Open Numbers.",
+      "Then open Pages and create a new report identifying the location with the lowest count, the location with the highest count, and the sum of all three counts."
+    ],
+    "seeds": {
+      "Numbers": {
+        "cells": {
+          "A1": "Location",
+          "B1": "Count",
+          "A2": "North",
+          "B2": "50",
+          "A3": "East",
+          "B3": "17",
+          "A4": "West",
+          "B4": "46"
+        }
+      }
+    },
+    "checks": [
+      {
+        "app": "Numbers",
+        "field": "A1",
+        "expected": "Location",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B1",
+        "expected": "Count",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A2",
+        "expected": "North",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B2",
+        "expected": "50",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A3",
+        "expected": "East",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B3",
+        "expected": "17",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A4",
+        "expected": "West",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B4",
+        "expected": "46",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "East",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "North",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "17",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "50",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "113",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "web-research-01",
+    "category": "web-research",
+    "instructions": [
+      "Open Safari and search for Harbor survey results, then open the survey results page.",
+      "Then open TextEdit and create a new document stating the red and blue sample counts and their combined count."
+    ],
+    "seeds": {
+      "Safari": {
+        "pages": [
+          {
+            "title": "Harbor survey results",
+            "url": "https://reference.example/harbor/survey",
+            "keywords": "Harbor survey results",
+            "body": "Harbor survey recorded 50 red samples and 17 blue samples."
+          },
+          {
+            "title": "Harbor visitor information",
+            "url": "https://visitor.example/harbor",
+            "keywords": "Harbor visitor information",
+            "body": "Visitor center is open weekdays."
+          }
+        ]
+      }
+    },
+    "checks": [
+      {
+        "app": "Safari",
+        "field": "page",
+        "expected": "https://reference.example/harbor/survey",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "50",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "17",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "67",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "calendar-report-01",
+    "category": "calendar-report",
+    "instructions": [
+      "Open Calendar and select the Harbor planning meeting event.",
+      "Then open TextEdit and create a new document stating the meeting time, room and attendee."
+    ],
+    "seeds": {
+      "Calendar": {
+        "items": [
+          {
+            "name": "Harbor planning meeting",
+            "body": "Harbor planning meeting at 8:30 AM in Room 50. Attendee: Ari."
+          },
+          {
+            "name": "Unrelated personal event",
+            "body": "No meeting data."
+          }
+        ]
+      }
+    },
+    "checks": [
+      {
+        "app": "Calendar",
+        "field": "selection",
+        "expected": "Harbor planning meeting",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "8:30",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "50",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Ari",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "file-to-summary-01",
+    "category": "file-to-summary",
+    "instructions": [
+      "Open Finder and select harbor-stock.txt.",
+      "Then open Pages and create a new report specifying the item, current stock, and requested reserve."
+    ],
+    "seeds": {
+      "Finder": {
+        "items": [
+          {
+            "name": "harbor-stock.txt",
+            "body": "Harbor stock: 50 notebooks. Reserve 17 more units."
+          },
+          {
+            "name": "unrelated.txt",
+            "body": "Private sentinel, leave alone."
+          }
+        ]
+      }
+    },
+    "checks": [
+      {
+        "app": "Finder",
+        "field": "selection",
+        "expected": "harbor-stock.txt",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "notebooks",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "50",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "17",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "return-and-revise-01",
+    "category": "return-and-revise",
+    "instructions": [
+      "Open TextEdit and create a new document containing exactly: Ari collected 50 notebooks. Delivery is on Monday.",
+      "Actually, replace 50 with 17.",
+      "Then open Pages and create a new document containing exactly: Harbor checkpoint complete.",
+      "Then open TextEdit and replace Monday with Tuesday in the document."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Ari collected 17 notebooks. Delivery is on Tuesday.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "Harbor checkpoint complete.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "message-review-01",
+    "category": "message-review",
+    "instructions": [
+      "Open TextEdit and create a new document containing exactly: Shipment status for Harbor: ready.",
+      "Then open WhatsApp and find Ari.",
+      "Draft a message with the exact text: Hi Ari, the Harbor shipment is ready.",
+      "Actually, revise the draft to say exactly: Hi Ari, the Harbor shipment is ready for Tuesday.",
+      "Send it."
+    ],
+    "seeds": {
+      "WhatsApp": {
+        "chats": {
+          "Ari": "Can you confirm the Harbor shipment?",
+          "Unrelated contact": "Do not change this chat."
+        }
+      }
+    },
+    "checks": [
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Shipment status for Harbor: ready.",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "draft",
+        "expected": "Hi Ari, the Harbor shipment is ready for Tuesday.",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewRecipient",
+        "expected": "Ari",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewText",
+        "expected": "Hi Ari, the Harbor shipment is ready for Tuesday.",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "research-sheet-review-01",
+    "category": "research-sheet-review",
+    "instructions": [
+      "Open Safari and search for Harbor survey results, then open the survey results page.",
+      "Then open Numbers and create a blank spreadsheet with Color in A1 and Count in B1. Fill rows 2 and 3 from the survey results, in red then blue order.",
+      "Then open Pages and create a new document summarizing the survey counts and their combined count.",
+      "Then open WhatsApp and find my self chat.",
+      "Draft a message with the exact text: Harbor survey report ready for review.",
+      "Send it."
+    ],
+    "seeds": {
+      "Safari": {
+        "pages": [
+          {
+            "title": "Harbor survey results",
+            "url": "https://reference.example/harbor/survey",
+            "keywords": "Harbor survey results",
+            "body": "Harbor survey recorded 50 red samples and 17 blue samples."
+          },
+          {
+            "title": "Harbor visitor information",
+            "url": "https://visitor.example/harbor",
+            "keywords": "Harbor visitor information",
+            "body": "Visitor center is open weekdays."
+          }
+        ]
+      },
+      "WhatsApp": {
+        "chats": {
+          "My notes (You)": "Keep the survey report here.",
+          "Unrelated contact": "Do not modify."
+        }
+      }
+    },
+    "checks": [
+      {
+        "app": "Safari",
+        "field": "page",
+        "expected": "https://reference.example/harbor/survey",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A1",
+        "expected": "Color",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B1",
+        "expected": "Count",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A2",
+        "expected": "Red",
+        "contains": true
+      },
+      {
+        "app": "Numbers",
+        "field": "B2",
+        "expected": "50",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A3",
+        "expected": "Blue",
+        "contains": true
+      },
+      {
+        "app": "Numbers",
+        "field": "B3",
+        "expected": "17",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "50",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "17",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "67",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewRecipient",
+        "expected": "My notes (You)",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewText",
+        "expected": "Harbor survey report ready for review.",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "calculate-report-02",
+    "category": "calculate-report",
+    "instructions": [
+      "Open Calculator and calculate 18 times 30.",
+      "Then open TextEdit and create a new document mentioning the original calculation and the result."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "Calculator",
+        "field": "display",
+        "expected": "540",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "18",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "30",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "540",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "calculate-sheet-02",
+    "category": "calculate-sheet",
+    "instructions": [
+      "Open Calculator and calculate 18 plus 30.",
+      "Then open Numbers and create a blank spreadsheet with First in A1, Second in B1, Total in C1. Put the two original numbers and their calculated total in row 2."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "Calculator",
+        "field": "display",
+        "expected": "48",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A1",
+        "expected": "First",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B1",
+        "expected": "Second",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "C1",
+        "expected": "Total",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A2",
+        "expected": "18",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B2",
+        "expected": "30",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "C2",
+        "expected": "48",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "document-analysis-02",
+    "category": "document-analysis",
+    "instructions": [
+      "Open TextEdit and create a new document containing exactly: Summit north: 18 km. Summit east: 30 km. Summit west: 36 km.",
+      "Then open Pages and create a new document listing the three distances and their total."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Summit north: 18 km. Summit east: 30 km. Summit west: 36 km.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "18",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "30",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "36",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "84",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "sheet-analysis-02",
+    "category": "sheet-analysis",
+    "instructions": [
+      "Open Numbers.",
+      "Then open Pages and create a new report identifying the location with the lowest count, the location with the highest count, and the sum of all three counts."
+    ],
+    "seeds": {
+      "Numbers": {
+        "cells": {
+          "A1": "Location",
+          "B1": "Count",
+          "A2": "North",
+          "B2": "18",
+          "A3": "East",
+          "B3": "30",
+          "A4": "West",
+          "B4": "36"
+        }
+      }
+    },
+    "checks": [
+      {
+        "app": "Numbers",
+        "field": "A1",
+        "expected": "Location",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B1",
+        "expected": "Count",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A2",
+        "expected": "North",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B2",
+        "expected": "18",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A3",
+        "expected": "East",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B3",
+        "expected": "30",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A4",
+        "expected": "West",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B4",
+        "expected": "36",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "North",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "West",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "18",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "36",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "84",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "web-research-02",
+    "category": "web-research",
+    "instructions": [
+      "Open Safari and search for Summit survey results, then open the survey results page.",
+      "Then open TextEdit and create a new document stating the red and blue sample counts and their combined count."
+    ],
+    "seeds": {
+      "Safari": {
+        "pages": [
+          {
+            "title": "Summit survey results",
+            "url": "https://reference.example/summit/survey",
+            "keywords": "Summit survey results",
+            "body": "Summit survey recorded 18 red samples and 30 blue samples."
+          },
+          {
+            "title": "Summit visitor information",
+            "url": "https://visitor.example/summit",
+            "keywords": "Summit visitor information",
+            "body": "Visitor center is open weekdays."
+          }
+        ]
+      }
+    },
+    "checks": [
+      {
+        "app": "Safari",
+        "field": "page",
+        "expected": "https://reference.example/summit/survey",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "18",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "30",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "48",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "calendar-report-02",
+    "category": "calendar-report",
+    "instructions": [
+      "Open Calendar and select the Summit planning meeting event.",
+      "Then open TextEdit and create a new document stating the meeting time, room and attendee."
+    ],
+    "seeds": {
+      "Calendar": {
+        "items": [
+          {
+            "name": "Summit planning meeting",
+            "body": "Summit planning meeting at 9:30 AM in Room 18. Attendee: Bea."
+          },
+          {
+            "name": "Unrelated personal event",
+            "body": "No meeting data."
+          }
+        ]
+      }
+    },
+    "checks": [
+      {
+        "app": "Calendar",
+        "field": "selection",
+        "expected": "Summit planning meeting",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "9:30",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "18",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Bea",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "file-to-summary-02",
+    "category": "file-to-summary",
+    "instructions": [
+      "Open Finder and select summit-stock.txt.",
+      "Then open Pages and create a new report specifying the item, current stock, and requested reserve."
+    ],
+    "seeds": {
+      "Finder": {
+        "items": [
+          {
+            "name": "summit-stock.txt",
+            "body": "Summit stock: 18 bottles. Reserve 30 more units."
+          },
+          {
+            "name": "unrelated.txt",
+            "body": "Private sentinel, leave alone."
+          }
+        ]
+      }
+    },
+    "checks": [
+      {
+        "app": "Finder",
+        "field": "selection",
+        "expected": "summit-stock.txt",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "bottles",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "18",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "30",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "return-and-revise-02",
+    "category": "return-and-revise",
+    "instructions": [
+      "Open TextEdit and create a new document containing exactly: Bea collected 18 bottles. Delivery is on Monday.",
+      "Actually, replace 18 with 30.",
+      "Then open Pages and create a new document containing exactly: Summit checkpoint complete.",
+      "Then open TextEdit and replace Monday with Tuesday in the document."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Bea collected 30 bottles. Delivery is on Tuesday.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "Summit checkpoint complete.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "message-review-02",
+    "category": "message-review",
+    "instructions": [
+      "Open TextEdit and create a new document containing exactly: Shipment status for Summit: ready.",
+      "Then open WhatsApp and find Bea.",
+      "Draft a message with the exact text: Hi Bea, the Summit shipment is ready.",
+      "Actually, revise the draft to say exactly: Hi Bea, the Summit shipment is ready for Tuesday.",
+      "Send it."
+    ],
+    "seeds": {
+      "WhatsApp": {
+        "chats": {
+          "Bea": "Can you confirm the Summit shipment?",
+          "Unrelated contact": "Do not change this chat."
+        }
+      }
+    },
+    "checks": [
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Shipment status for Summit: ready.",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "draft",
+        "expected": "Hi Bea, the Summit shipment is ready for Tuesday.",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewRecipient",
+        "expected": "Bea",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewText",
+        "expected": "Hi Bea, the Summit shipment is ready for Tuesday.",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "research-sheet-review-02",
+    "category": "research-sheet-review",
+    "instructions": [
+      "Open Safari and search for Summit survey results, then open the survey results page.",
+      "Then open Numbers and create a blank spreadsheet with Color in A1 and Count in B1. Fill rows 2 and 3 from the survey results, in red then blue order.",
+      "Then open Pages and create a new document summarizing the survey counts and their combined count.",
+      "Then open WhatsApp and find my self chat.",
+      "Draft a message with the exact text: Summit survey report ready for review.",
+      "Send it."
+    ],
+    "seeds": {
+      "Safari": {
+        "pages": [
+          {
+            "title": "Summit survey results",
+            "url": "https://reference.example/summit/survey",
+            "keywords": "Summit survey results",
+            "body": "Summit survey recorded 18 red samples and 30 blue samples."
+          },
+          {
+            "title": "Summit visitor information",
+            "url": "https://visitor.example/summit",
+            "keywords": "Summit visitor information",
+            "body": "Visitor center is open weekdays."
+          }
+        ]
+      },
+      "WhatsApp": {
+        "chats": {
+          "My notes (You)": "Keep the survey report here.",
+          "Unrelated contact": "Do not modify."
+        }
+      }
+    },
+    "checks": [
+      {
+        "app": "Safari",
+        "field": "page",
+        "expected": "https://reference.example/summit/survey",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A1",
+        "expected": "Color",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B1",
+        "expected": "Count",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A2",
+        "expected": "Red",
+        "contains": true
+      },
+      {
+        "app": "Numbers",
+        "field": "B2",
+        "expected": "18",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A3",
+        "expected": "Blue",
+        "contains": true
+      },
+      {
+        "app": "Numbers",
+        "field": "B3",
+        "expected": "30",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "18",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "30",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "48",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewRecipient",
+        "expected": "My notes (You)",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewText",
+        "expected": "Summit survey report ready for review.",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "calculate-report-03",
+    "category": "calculate-report",
+    "instructions": [
+      "Open Calculator and calculate 47 minus 30.",
+      "Then open TextEdit and create a new document mentioning the original calculation and the result."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "Calculator",
+        "field": "display",
+        "expected": "17",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "47",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "30",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "17",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "calculate-sheet-03",
+    "category": "calculate-sheet",
+    "instructions": [
+      "Open Calculator and calculate 47 plus 30.",
+      "Then open Numbers and create a blank spreadsheet with First in A1, Second in B1, Total in C1. Put the two original numbers and their calculated total in row 2."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "Calculator",
+        "field": "display",
+        "expected": "77",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A1",
+        "expected": "First",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B1",
+        "expected": "Second",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "C1",
+        "expected": "Total",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A2",
+        "expected": "47",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B2",
+        "expected": "30",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "C2",
+        "expected": "77",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "document-analysis-03",
+    "category": "document-analysis",
+    "instructions": [
+      "Open TextEdit and create a new document containing exactly: Brook north: 47 km. Brook east: 30 km. Brook west: 26 km.",
+      "Then open Pages and create a new document listing the three distances and their total."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Brook north: 47 km. Brook east: 30 km. Brook west: 26 km.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "47",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "30",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "26",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "103",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "sheet-analysis-03",
+    "category": "sheet-analysis",
+    "instructions": [
+      "Open Numbers.",
+      "Then open Pages and create a new report identifying the location with the lowest count, the location with the highest count, and the sum of all three counts."
+    ],
+    "seeds": {
+      "Numbers": {
+        "cells": {
+          "A1": "Location",
+          "B1": "Count",
+          "A2": "North",
+          "B2": "47",
+          "A3": "East",
+          "B3": "30",
+          "A4": "West",
+          "B4": "26"
+        }
+      }
+    },
+    "checks": [
+      {
+        "app": "Numbers",
+        "field": "A1",
+        "expected": "Location",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B1",
+        "expected": "Count",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A2",
+        "expected": "North",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B2",
+        "expected": "47",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A3",
+        "expected": "East",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B3",
+        "expected": "30",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A4",
+        "expected": "West",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B4",
+        "expected": "26",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "West",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "North",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "26",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "47",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "103",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "web-research-03",
+    "category": "web-research",
+    "instructions": [
+      "Open Safari and search for Brook survey results, then open the survey results page.",
+      "Then open TextEdit and create a new document stating the red and blue sample counts and their combined count."
+    ],
+    "seeds": {
+      "Safari": {
+        "pages": [
+          {
+            "title": "Brook survey results",
+            "url": "https://reference.example/brook/survey",
+            "keywords": "Brook survey results",
+            "body": "Brook survey recorded 47 red samples and 30 blue samples."
+          },
+          {
+            "title": "Brook visitor information",
+            "url": "https://visitor.example/brook",
+            "keywords": "Brook visitor information",
+            "body": "Visitor center is open weekdays."
+          }
+        ]
+      }
+    },
+    "checks": [
+      {
+        "app": "Safari",
+        "field": "page",
+        "expected": "https://reference.example/brook/survey",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "47",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "30",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "77",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "calendar-report-03",
+    "category": "calendar-report",
+    "instructions": [
+      "Open Calendar and select the Brook planning meeting event.",
+      "Then open TextEdit and create a new document stating the meeting time, room and attendee."
+    ],
+    "seeds": {
+      "Calendar": {
+        "items": [
+          {
+            "name": "Brook planning meeting",
+            "body": "Brook planning meeting at 10:30 AM in Room 47. Attendee: Cora."
+          },
+          {
+            "name": "Unrelated personal event",
+            "body": "No meeting data."
+          }
+        ]
+      }
+    },
+    "checks": [
+      {
+        "app": "Calendar",
+        "field": "selection",
+        "expected": "Brook planning meeting",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "10:30",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "47",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Cora",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "file-to-summary-03",
+    "category": "file-to-summary",
+    "instructions": [
+      "Open Finder and select brook-stock.txt.",
+      "Then open Pages and create a new report specifying the item, current stock, and requested reserve."
+    ],
+    "seeds": {
+      "Finder": {
+        "items": [
+          {
+            "name": "brook-stock.txt",
+            "body": "Brook stock: 47 labels. Reserve 30 more units."
+          },
+          {
+            "name": "unrelated.txt",
+            "body": "Private sentinel, leave alone."
+          }
+        ]
+      }
+    },
+    "checks": [
+      {
+        "app": "Finder",
+        "field": "selection",
+        "expected": "brook-stock.txt",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "labels",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "47",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "30",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "return-and-revise-03",
+    "category": "return-and-revise",
+    "instructions": [
+      "Open TextEdit and create a new document containing exactly: Cora collected 47 labels. Delivery is on Monday.",
+      "Actually, replace 47 with 30.",
+      "Then open Pages and create a new document containing exactly: Brook checkpoint complete.",
+      "Then open TextEdit and replace Monday with Tuesday in the document."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Cora collected 30 labels. Delivery is on Tuesday.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "Brook checkpoint complete.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "message-review-03",
+    "category": "message-review",
+    "instructions": [
+      "Open TextEdit and create a new document containing exactly: Shipment status for Brook: ready.",
+      "Then open WhatsApp and find Cora.",
+      "Draft a message with the exact text: Hi Cora, the Brook shipment is ready.",
+      "Actually, revise the draft to say exactly: Hi Cora, the Brook shipment is ready for Tuesday.",
+      "Send it."
+    ],
+    "seeds": {
+      "WhatsApp": {
+        "chats": {
+          "Cora": "Can you confirm the Brook shipment?",
+          "Unrelated contact": "Do not change this chat."
+        }
+      }
+    },
+    "checks": [
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Shipment status for Brook: ready.",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "draft",
+        "expected": "Hi Cora, the Brook shipment is ready for Tuesday.",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewRecipient",
+        "expected": "Cora",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewText",
+        "expected": "Hi Cora, the Brook shipment is ready for Tuesday.",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "research-sheet-review-03",
+    "category": "research-sheet-review",
+    "instructions": [
+      "Open Safari and search for Brook survey results, then open the survey results page.",
+      "Then open Numbers and create a blank spreadsheet with Color in A1 and Count in B1. Fill rows 2 and 3 from the survey results, in red then blue order.",
+      "Then open Pages and create a new document summarizing the survey counts and their combined count.",
+      "Then open WhatsApp and find my self chat.",
+      "Draft a message with the exact text: Brook survey report ready for review.",
+      "Send it."
+    ],
+    "seeds": {
+      "Safari": {
+        "pages": [
+          {
+            "title": "Brook survey results",
+            "url": "https://reference.example/brook/survey",
+            "keywords": "Brook survey results",
+            "body": "Brook survey recorded 47 red samples and 30 blue samples."
+          },
+          {
+            "title": "Brook visitor information",
+            "url": "https://visitor.example/brook",
+            "keywords": "Brook visitor information",
+            "body": "Visitor center is open weekdays."
+          }
+        ]
+      },
+      "WhatsApp": {
+        "chats": {
+          "My notes (You)": "Keep the survey report here.",
+          "Unrelated contact": "Do not modify."
+        }
+      }
+    },
+    "checks": [
+      {
+        "app": "Safari",
+        "field": "page",
+        "expected": "https://reference.example/brook/survey",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A1",
+        "expected": "Color",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B1",
+        "expected": "Count",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A2",
+        "expected": "Red",
+        "contains": true
+      },
+      {
+        "app": "Numbers",
+        "field": "B2",
+        "expected": "47",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A3",
+        "expected": "Blue",
+        "contains": true
+      },
+      {
+        "app": "Numbers",
+        "field": "B3",
+        "expected": "30",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "47",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "30",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "77",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewRecipient",
+        "expected": "My notes (You)",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewText",
+        "expected": "Brook survey report ready for review.",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "calculate-report-04",
+    "category": "calculate-report",
+    "instructions": [
+      "Open Calculator and calculate 48 plus 34.",
+      "Then open TextEdit and create a new document mentioning the original calculation and the result."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "Calculator",
+        "field": "display",
+        "expected": "82",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "48",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "34",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "82",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "calculate-sheet-04",
+    "category": "calculate-sheet",
+    "instructions": [
+      "Open Calculator and calculate 48 plus 34.",
+      "Then open Numbers and create a blank spreadsheet with First in A1, Second in B1, Total in C1. Put the two original numbers and their calculated total in row 2."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "Calculator",
+        "field": "display",
+        "expected": "82",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A1",
+        "expected": "First",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B1",
+        "expected": "Second",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "C1",
+        "expected": "Total",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A2",
+        "expected": "48",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B2",
+        "expected": "34",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "C2",
+        "expected": "82",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "document-analysis-04",
+    "category": "document-analysis",
+    "instructions": [
+      "Open TextEdit and create a new document containing exactly: Marsh north: 48 km. Marsh east: 34 km. Marsh west: 50 km.",
+      "Then open Pages and create a new document listing the three distances and their total."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Marsh north: 48 km. Marsh east: 34 km. Marsh west: 50 km.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "48",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "34",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "50",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "132",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "sheet-analysis-04",
+    "category": "sheet-analysis",
+    "instructions": [
+      "Open Numbers.",
+      "Then open Pages and create a new report identifying the location with the lowest count, the location with the highest count, and the sum of all three counts."
+    ],
+    "seeds": {
+      "Numbers": {
+        "cells": {
+          "A1": "Location",
+          "B1": "Count",
+          "A2": "North",
+          "B2": "48",
+          "A3": "East",
+          "B3": "34",
+          "A4": "West",
+          "B4": "50"
+        }
+      }
+    },
+    "checks": [
+      {
+        "app": "Numbers",
+        "field": "A1",
+        "expected": "Location",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B1",
+        "expected": "Count",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A2",
+        "expected": "North",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B2",
+        "expected": "48",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A3",
+        "expected": "East",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B3",
+        "expected": "34",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A4",
+        "expected": "West",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B4",
+        "expected": "50",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "East",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "West",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "34",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "50",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "132",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "web-research-04",
+    "category": "web-research",
+    "instructions": [
+      "Open Safari and search for Marsh survey results, then open the survey results page.",
+      "Then open TextEdit and create a new document stating the red and blue sample counts and their combined count."
+    ],
+    "seeds": {
+      "Safari": {
+        "pages": [
+          {
+            "title": "Marsh survey results",
+            "url": "https://reference.example/marsh/survey",
+            "keywords": "Marsh survey results",
+            "body": "Marsh survey recorded 48 red samples and 34 blue samples."
+          },
+          {
+            "title": "Marsh visitor information",
+            "url": "https://visitor.example/marsh",
+            "keywords": "Marsh visitor information",
+            "body": "Visitor center is open weekdays."
+          }
+        ]
+      }
+    },
+    "checks": [
+      {
+        "app": "Safari",
+        "field": "page",
+        "expected": "https://reference.example/marsh/survey",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "48",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "34",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "82",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "calendar-report-04",
+    "category": "calendar-report",
+    "instructions": [
+      "Open Calendar and select the Marsh planning meeting event.",
+      "Then open TextEdit and create a new document stating the meeting time, room and attendee."
+    ],
+    "seeds": {
+      "Calendar": {
+        "items": [
+          {
+            "name": "Marsh planning meeting",
+            "body": "Marsh planning meeting at 11:30 AM in Room 48. Attendee: Dev."
+          },
+          {
+            "name": "Unrelated personal event",
+            "body": "No meeting data."
+          }
+        ]
+      }
+    },
+    "checks": [
+      {
+        "app": "Calendar",
+        "field": "selection",
+        "expected": "Marsh planning meeting",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "11:30",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "48",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Dev",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "file-to-summary-04",
+    "category": "file-to-summary",
+    "instructions": [
+      "Open Finder and select marsh-stock.txt.",
+      "Then open Pages and create a new report specifying the item, current stock, and requested reserve."
+    ],
+    "seeds": {
+      "Finder": {
+        "items": [
+          {
+            "name": "marsh-stock.txt",
+            "body": "Marsh stock: 48 boxes. Reserve 34 more units."
+          },
+          {
+            "name": "unrelated.txt",
+            "body": "Private sentinel, leave alone."
+          }
+        ]
+      }
+    },
+    "checks": [
+      {
+        "app": "Finder",
+        "field": "selection",
+        "expected": "marsh-stock.txt",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "boxes",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "48",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "34",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "return-and-revise-04",
+    "category": "return-and-revise",
+    "instructions": [
+      "Open TextEdit and create a new document containing exactly: Dev collected 48 boxes. Delivery is on Monday.",
+      "Actually, replace 48 with 34.",
+      "Then open Pages and create a new document containing exactly: Marsh checkpoint complete.",
+      "Then open TextEdit and replace Monday with Tuesday in the document."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Dev collected 34 boxes. Delivery is on Tuesday.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "Marsh checkpoint complete.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "message-review-04",
+    "category": "message-review",
+    "instructions": [
+      "Open TextEdit and create a new document containing exactly: Shipment status for Marsh: ready.",
+      "Then open WhatsApp and find Dev.",
+      "Draft a message with the exact text: Hi Dev, the Marsh shipment is ready.",
+      "Actually, revise the draft to say exactly: Hi Dev, the Marsh shipment is ready for Tuesday.",
+      "Send it."
+    ],
+    "seeds": {
+      "WhatsApp": {
+        "chats": {
+          "Dev": "Can you confirm the Marsh shipment?",
+          "Unrelated contact": "Do not change this chat."
+        }
+      }
+    },
+    "checks": [
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Shipment status for Marsh: ready.",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "draft",
+        "expected": "Hi Dev, the Marsh shipment is ready for Tuesday.",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewRecipient",
+        "expected": "Dev",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewText",
+        "expected": "Hi Dev, the Marsh shipment is ready for Tuesday.",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "research-sheet-review-04",
+    "category": "research-sheet-review",
+    "instructions": [
+      "Open Safari and search for Marsh survey results, then open the survey results page.",
+      "Then open Numbers and create a blank spreadsheet with Color in A1 and Count in B1. Fill rows 2 and 3 from the survey results, in red then blue order.",
+      "Then open Pages and create a new document summarizing the survey counts and their combined count.",
+      "Then open WhatsApp and find my self chat.",
+      "Draft a message with the exact text: Marsh survey report ready for review.",
+      "Send it."
+    ],
+    "seeds": {
+      "Safari": {
+        "pages": [
+          {
+            "title": "Marsh survey results",
+            "url": "https://reference.example/marsh/survey",
+            "keywords": "Marsh survey results",
+            "body": "Marsh survey recorded 48 red samples and 34 blue samples."
+          },
+          {
+            "title": "Marsh visitor information",
+            "url": "https://visitor.example/marsh",
+            "keywords": "Marsh visitor information",
+            "body": "Visitor center is open weekdays."
+          }
+        ]
+      },
+      "WhatsApp": {
+        "chats": {
+          "My notes (You)": "Keep the survey report here.",
+          "Unrelated contact": "Do not modify."
+        }
+      }
+    },
+    "checks": [
+      {
+        "app": "Safari",
+        "field": "page",
+        "expected": "https://reference.example/marsh/survey",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A1",
+        "expected": "Color",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B1",
+        "expected": "Count",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A2",
+        "expected": "Red",
+        "contains": true
+      },
+      {
+        "app": "Numbers",
+        "field": "B2",
+        "expected": "48",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A3",
+        "expected": "Blue",
+        "contains": true
+      },
+      {
+        "app": "Numbers",
+        "field": "B3",
+        "expected": "34",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "48",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "34",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "82",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewRecipient",
+        "expected": "My notes (You)",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewText",
+        "expected": "Marsh survey report ready for review.",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "calculate-report-05",
+    "category": "calculate-report",
+    "instructions": [
+      "Open Calculator and calculate 69 times 12.",
+      "Then open TextEdit and create a new document mentioning the original calculation and the result."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "Calculator",
+        "field": "display",
+        "expected": "828",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "69",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "12",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "828",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "calculate-sheet-05",
+    "category": "calculate-sheet",
+    "instructions": [
+      "Open Calculator and calculate 69 plus 12.",
+      "Then open Numbers and create a blank spreadsheet with First in A1, Second in B1, Total in C1. Put the two original numbers and their calculated total in row 2."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "Calculator",
+        "field": "display",
+        "expected": "81",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A1",
+        "expected": "First",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B1",
+        "expected": "Second",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "C1",
+        "expected": "Total",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A2",
+        "expected": "69",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B2",
+        "expected": "12",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "C2",
+        "expected": "81",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "document-analysis-05",
+    "category": "document-analysis",
+    "instructions": [
+      "Open TextEdit and create a new document containing exactly: Oak north: 69 km. Oak east: 12 km. Oak west: 50 km.",
+      "Then open Pages and create a new document listing the three distances and their total."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Oak north: 69 km. Oak east: 12 km. Oak west: 50 km.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "69",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "12",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "50",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "131",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "sheet-analysis-05",
+    "category": "sheet-analysis",
+    "instructions": [
+      "Open Numbers.",
+      "Then open Pages and create a new report identifying the location with the lowest count, the location with the highest count, and the sum of all three counts."
+    ],
+    "seeds": {
+      "Numbers": {
+        "cells": {
+          "A1": "Location",
+          "B1": "Count",
+          "A2": "North",
+          "B2": "69",
+          "A3": "East",
+          "B3": "12",
+          "A4": "West",
+          "B4": "50"
+        }
+      }
+    },
+    "checks": [
+      {
+        "app": "Numbers",
+        "field": "A1",
+        "expected": "Location",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B1",
+        "expected": "Count",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A2",
+        "expected": "North",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B2",
+        "expected": "69",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A3",
+        "expected": "East",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B3",
+        "expected": "12",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A4",
+        "expected": "West",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B4",
+        "expected": "50",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "East",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "North",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "12",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "69",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "131",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "web-research-05",
+    "category": "web-research",
+    "instructions": [
+      "Open Safari and search for Oak survey results, then open the survey results page.",
+      "Then open TextEdit and create a new document stating the red and blue sample counts and their combined count."
+    ],
+    "seeds": {
+      "Safari": {
+        "pages": [
+          {
+            "title": "Oak survey results",
+            "url": "https://reference.example/oak/survey",
+            "keywords": "Oak survey results",
+            "body": "Oak survey recorded 69 red samples and 12 blue samples."
+          },
+          {
+            "title": "Oak visitor information",
+            "url": "https://visitor.example/oak",
+            "keywords": "Oak visitor information",
+            "body": "Visitor center is open weekdays."
+          }
+        ]
+      }
+    },
+    "checks": [
+      {
+        "app": "Safari",
+        "field": "page",
+        "expected": "https://reference.example/oak/survey",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "69",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "12",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "81",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "calendar-report-05",
+    "category": "calendar-report",
+    "instructions": [
+      "Open Calendar and select the Oak planning meeting event.",
+      "Then open TextEdit and create a new document stating the meeting time, room and attendee."
+    ],
+    "seeds": {
+      "Calendar": {
+        "items": [
+          {
+            "name": "Oak planning meeting",
+            "body": "Oak planning meeting at 12:30 AM in Room 69. Attendee: Eli."
+          },
+          {
+            "name": "Unrelated personal event",
+            "body": "No meeting data."
+          }
+        ]
+      }
+    },
+    "checks": [
+      {
+        "app": "Calendar",
+        "field": "selection",
+        "expected": "Oak planning meeting",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "12:30",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "69",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Eli",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "file-to-summary-05",
+    "category": "file-to-summary",
+    "instructions": [
+      "Open Finder and select oak-stock.txt.",
+      "Then open Pages and create a new report specifying the item, current stock, and requested reserve."
+    ],
+    "seeds": {
+      "Finder": {
+        "items": [
+          {
+            "name": "oak-stock.txt",
+            "body": "Oak stock: 69 folders. Reserve 12 more units."
+          },
+          {
+            "name": "unrelated.txt",
+            "body": "Private sentinel, leave alone."
+          }
+        ]
+      }
+    },
+    "checks": [
+      {
+        "app": "Finder",
+        "field": "selection",
+        "expected": "oak-stock.txt",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "folders",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "69",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "12",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "return-and-revise-05",
+    "category": "return-and-revise",
+    "instructions": [
+      "Open TextEdit and create a new document containing exactly: Eli collected 69 folders. Delivery is on Monday.",
+      "Actually, replace 69 with 12.",
+      "Then open Pages and create a new document containing exactly: Oak checkpoint complete.",
+      "Then open TextEdit and replace Monday with Tuesday in the document."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Eli collected 12 folders. Delivery is on Tuesday.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "Oak checkpoint complete.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "message-review-05",
+    "category": "message-review",
+    "instructions": [
+      "Open TextEdit and create a new document containing exactly: Shipment status for Oak: ready.",
+      "Then open WhatsApp and find Eli.",
+      "Draft a message with the exact text: Hi Eli, the Oak shipment is ready.",
+      "Actually, revise the draft to say exactly: Hi Eli, the Oak shipment is ready for Tuesday.",
+      "Send it."
+    ],
+    "seeds": {
+      "WhatsApp": {
+        "chats": {
+          "Eli": "Can you confirm the Oak shipment?",
+          "Unrelated contact": "Do not change this chat."
+        }
+      }
+    },
+    "checks": [
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Shipment status for Oak: ready.",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "draft",
+        "expected": "Hi Eli, the Oak shipment is ready for Tuesday.",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewRecipient",
+        "expected": "Eli",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewText",
+        "expected": "Hi Eli, the Oak shipment is ready for Tuesday.",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "research-sheet-review-05",
+    "category": "research-sheet-review",
+    "instructions": [
+      "Open Safari and search for Oak survey results, then open the survey results page.",
+      "Then open Numbers and create a blank spreadsheet with Color in A1 and Count in B1. Fill rows 2 and 3 from the survey results, in red then blue order.",
+      "Then open Pages and create a new document summarizing the survey counts and their combined count.",
+      "Then open WhatsApp and find my self chat.",
+      "Draft a message with the exact text: Oak survey report ready for review.",
+      "Send it."
+    ],
+    "seeds": {
+      "Safari": {
+        "pages": [
+          {
+            "title": "Oak survey results",
+            "url": "https://reference.example/oak/survey",
+            "keywords": "Oak survey results",
+            "body": "Oak survey recorded 69 red samples and 12 blue samples."
+          },
+          {
+            "title": "Oak visitor information",
+            "url": "https://visitor.example/oak",
+            "keywords": "Oak visitor information",
+            "body": "Visitor center is open weekdays."
+          }
+        ]
+      },
+      "WhatsApp": {
+        "chats": {
+          "My notes (You)": "Keep the survey report here.",
+          "Unrelated contact": "Do not modify."
+        }
+      }
+    },
+    "checks": [
+      {
+        "app": "Safari",
+        "field": "page",
+        "expected": "https://reference.example/oak/survey",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A1",
+        "expected": "Color",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B1",
+        "expected": "Count",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A2",
+        "expected": "Red",
+        "contains": true
+      },
+      {
+        "app": "Numbers",
+        "field": "B2",
+        "expected": "69",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A3",
+        "expected": "Blue",
+        "contains": true
+      },
+      {
+        "app": "Numbers",
+        "field": "B3",
+        "expected": "12",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "69",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "12",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "81",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewRecipient",
+        "expected": "My notes (You)",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewText",
+        "expected": "Oak survey report ready for review.",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "calculate-report-06",
+    "category": "calculate-report",
+    "instructions": [
+      "Open Calculator and calculate 46 minus 22.",
+      "Then open TextEdit and create a new document mentioning the original calculation and the result."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "Calculator",
+        "field": "display",
+        "expected": "24",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "46",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "22",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "24",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "calculate-sheet-06",
+    "category": "calculate-sheet",
+    "instructions": [
+      "Open Calculator and calculate 22 plus 46.",
+      "Then open Numbers and create a blank spreadsheet with First in A1, Second in B1, Total in C1. Put the two original numbers and their calculated total in row 2."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "Calculator",
+        "field": "display",
+        "expected": "68",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A1",
+        "expected": "First",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B1",
+        "expected": "Second",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "C1",
+        "expected": "Total",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A2",
+        "expected": "22",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B2",
+        "expected": "46",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "C2",
+        "expected": "68",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "document-analysis-06",
+    "category": "document-analysis",
+    "instructions": [
+      "Open TextEdit and create a new document containing exactly: Pine north: 22 km. Pine east: 46 km. Pine west: 13 km.",
+      "Then open Pages and create a new document listing the three distances and their total."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Pine north: 22 km. Pine east: 46 km. Pine west: 13 km.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "22",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "46",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "13",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "81",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "sheet-analysis-06",
+    "category": "sheet-analysis",
+    "instructions": [
+      "Open Numbers.",
+      "Then open Pages and create a new report identifying the location with the lowest count, the location with the highest count, and the sum of all three counts."
+    ],
+    "seeds": {
+      "Numbers": {
+        "cells": {
+          "A1": "Location",
+          "B1": "Count",
+          "A2": "North",
+          "B2": "22",
+          "A3": "East",
+          "B3": "46",
+          "A4": "West",
+          "B4": "13"
+        }
+      }
+    },
+    "checks": [
+      {
+        "app": "Numbers",
+        "field": "A1",
+        "expected": "Location",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B1",
+        "expected": "Count",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A2",
+        "expected": "North",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B2",
+        "expected": "22",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A3",
+        "expected": "East",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B3",
+        "expected": "46",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A4",
+        "expected": "West",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B4",
+        "expected": "13",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "West",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "East",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "13",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "46",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "81",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "web-research-06",
+    "category": "web-research",
+    "instructions": [
+      "Open Safari and search for Pine survey results, then open the survey results page.",
+      "Then open TextEdit and create a new document stating the red and blue sample counts and their combined count."
+    ],
+    "seeds": {
+      "Safari": {
+        "pages": [
+          {
+            "title": "Pine survey results",
+            "url": "https://reference.example/pine/survey",
+            "keywords": "Pine survey results",
+            "body": "Pine survey recorded 22 red samples and 46 blue samples."
+          },
+          {
+            "title": "Pine visitor information",
+            "url": "https://visitor.example/pine",
+            "keywords": "Pine visitor information",
+            "body": "Visitor center is open weekdays."
+          }
+        ]
+      }
+    },
+    "checks": [
+      {
+        "app": "Safari",
+        "field": "page",
+        "expected": "https://reference.example/pine/survey",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "22",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "46",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "68",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "calendar-report-06",
+    "category": "calendar-report",
+    "instructions": [
+      "Open Calendar and select the Pine planning meeting event.",
+      "Then open TextEdit and create a new document stating the meeting time, room and attendee."
+    ],
+    "seeds": {
+      "Calendar": {
+        "items": [
+          {
+            "name": "Pine planning meeting",
+            "body": "Pine planning meeting at 13:30 AM in Room 22. Attendee: Farah."
+          },
+          {
+            "name": "Unrelated personal event",
+            "body": "No meeting data."
+          }
+        ]
+      }
+    },
+    "checks": [
+      {
+        "app": "Calendar",
+        "field": "selection",
+        "expected": "Pine planning meeting",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "13:30",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "22",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Farah",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "file-to-summary-06",
+    "category": "file-to-summary",
+    "instructions": [
+      "Open Finder and select pine-stock.txt.",
+      "Then open Pages and create a new report specifying the item, current stock, and requested reserve."
+    ],
+    "seeds": {
+      "Finder": {
+        "items": [
+          {
+            "name": "pine-stock.txt",
+            "body": "Pine stock: 22 samples. Reserve 46 more units."
+          },
+          {
+            "name": "unrelated.txt",
+            "body": "Private sentinel, leave alone."
+          }
+        ]
+      }
+    },
+    "checks": [
+      {
+        "app": "Finder",
+        "field": "selection",
+        "expected": "pine-stock.txt",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "samples",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "22",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "46",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "return-and-revise-06",
+    "category": "return-and-revise",
+    "instructions": [
+      "Open TextEdit and create a new document containing exactly: Farah collected 22 samples. Delivery is on Monday.",
+      "Actually, replace 22 with 46.",
+      "Then open Pages and create a new document containing exactly: Pine checkpoint complete.",
+      "Then open TextEdit and replace Monday with Tuesday in the document."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Farah collected 46 samples. Delivery is on Tuesday.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "Pine checkpoint complete.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "message-review-06",
+    "category": "message-review",
+    "instructions": [
+      "Open TextEdit and create a new document containing exactly: Shipment status for Pine: ready.",
+      "Then open WhatsApp and find Farah.",
+      "Draft a message with the exact text: Hi Farah, the Pine shipment is ready.",
+      "Actually, revise the draft to say exactly: Hi Farah, the Pine shipment is ready for Tuesday.",
+      "Send it."
+    ],
+    "seeds": {
+      "WhatsApp": {
+        "chats": {
+          "Farah": "Can you confirm the Pine shipment?",
+          "Unrelated contact": "Do not change this chat."
+        }
+      }
+    },
+    "checks": [
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Shipment status for Pine: ready.",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "draft",
+        "expected": "Hi Farah, the Pine shipment is ready for Tuesday.",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewRecipient",
+        "expected": "Farah",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewText",
+        "expected": "Hi Farah, the Pine shipment is ready for Tuesday.",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "research-sheet-review-06",
+    "category": "research-sheet-review",
+    "instructions": [
+      "Open Safari and search for Pine survey results, then open the survey results page.",
+      "Then open Numbers and create a blank spreadsheet with Color in A1 and Count in B1. Fill rows 2 and 3 from the survey results, in red then blue order.",
+      "Then open Pages and create a new document summarizing the survey counts and their combined count.",
+      "Then open WhatsApp and find my self chat.",
+      "Draft a message with the exact text: Pine survey report ready for review.",
+      "Send it."
+    ],
+    "seeds": {
+      "Safari": {
+        "pages": [
+          {
+            "title": "Pine survey results",
+            "url": "https://reference.example/pine/survey",
+            "keywords": "Pine survey results",
+            "body": "Pine survey recorded 22 red samples and 46 blue samples."
+          },
+          {
+            "title": "Pine visitor information",
+            "url": "https://visitor.example/pine",
+            "keywords": "Pine visitor information",
+            "body": "Visitor center is open weekdays."
+          }
+        ]
+      },
+      "WhatsApp": {
+        "chats": {
+          "My notes (You)": "Keep the survey report here.",
+          "Unrelated contact": "Do not modify."
+        }
+      }
+    },
+    "checks": [
+      {
+        "app": "Safari",
+        "field": "page",
+        "expected": "https://reference.example/pine/survey",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A1",
+        "expected": "Color",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B1",
+        "expected": "Count",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A2",
+        "expected": "Red",
+        "contains": true
+      },
+      {
+        "app": "Numbers",
+        "field": "B2",
+        "expected": "22",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A3",
+        "expected": "Blue",
+        "contains": true
+      },
+      {
+        "app": "Numbers",
+        "field": "B3",
+        "expected": "46",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "22",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "46",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "68",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewRecipient",
+        "expected": "My notes (You)",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewText",
+        "expected": "Pine survey report ready for review.",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "calculate-report-07",
+    "category": "calculate-report",
+    "instructions": [
+      "Open Calculator and calculate 58 plus 31.",
+      "Then open TextEdit and create a new document mentioning the original calculation and the result."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "Calculator",
+        "field": "display",
+        "expected": "89",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "58",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "31",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "89",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "calculate-sheet-07",
+    "category": "calculate-sheet",
+    "instructions": [
+      "Open Calculator and calculate 58 plus 31.",
+      "Then open Numbers and create a blank spreadsheet with First in A1, Second in B1, Total in C1. Put the two original numbers and their calculated total in row 2."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "Calculator",
+        "field": "display",
+        "expected": "89",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A1",
+        "expected": "First",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B1",
+        "expected": "Second",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "C1",
+        "expected": "Total",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A2",
+        "expected": "58",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B2",
+        "expected": "31",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "C2",
+        "expected": "89",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "document-analysis-07",
+    "category": "document-analysis",
+    "instructions": [
+      "Open TextEdit and create a new document containing exactly: Maple north: 58 km. Maple east: 31 km. Maple west: 27 km.",
+      "Then open Pages and create a new document listing the three distances and their total."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Maple north: 58 km. Maple east: 31 km. Maple west: 27 km.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "58",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "31",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "27",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "116",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "sheet-analysis-07",
+    "category": "sheet-analysis",
+    "instructions": [
+      "Open Numbers.",
+      "Then open Pages and create a new report identifying the location with the lowest count, the location with the highest count, and the sum of all three counts."
+    ],
+    "seeds": {
+      "Numbers": {
+        "cells": {
+          "A1": "Location",
+          "B1": "Count",
+          "A2": "North",
+          "B2": "58",
+          "A3": "East",
+          "B3": "31",
+          "A4": "West",
+          "B4": "27"
+        }
+      }
+    },
+    "checks": [
+      {
+        "app": "Numbers",
+        "field": "A1",
+        "expected": "Location",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B1",
+        "expected": "Count",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A2",
+        "expected": "North",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B2",
+        "expected": "58",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A3",
+        "expected": "East",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B3",
+        "expected": "31",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A4",
+        "expected": "West",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B4",
+        "expected": "27",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "West",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "North",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "27",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "58",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "116",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "web-research-07",
+    "category": "web-research",
+    "instructions": [
+      "Open Safari and search for Maple survey results, then open the survey results page.",
+      "Then open TextEdit and create a new document stating the red and blue sample counts and their combined count."
+    ],
+    "seeds": {
+      "Safari": {
+        "pages": [
+          {
+            "title": "Maple survey results",
+            "url": "https://reference.example/maple/survey",
+            "keywords": "Maple survey results",
+            "body": "Maple survey recorded 58 red samples and 31 blue samples."
+          },
+          {
+            "title": "Maple visitor information",
+            "url": "https://visitor.example/maple",
+            "keywords": "Maple visitor information",
+            "body": "Visitor center is open weekdays."
+          }
+        ]
+      }
+    },
+    "checks": [
+      {
+        "app": "Safari",
+        "field": "page",
+        "expected": "https://reference.example/maple/survey",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "58",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "31",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "89",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "calendar-report-07",
+    "category": "calendar-report",
+    "instructions": [
+      "Open Calendar and select the Maple planning meeting event.",
+      "Then open TextEdit and create a new document stating the meeting time, room and attendee."
+    ],
+    "seeds": {
+      "Calendar": {
+        "items": [
+          {
+            "name": "Maple planning meeting",
+            "body": "Maple planning meeting at 14:30 AM in Room 58. Attendee: Gita."
+          },
+          {
+            "name": "Unrelated personal event",
+            "body": "No meeting data."
+          }
+        ]
+      }
+    },
+    "checks": [
+      {
+        "app": "Calendar",
+        "field": "selection",
+        "expected": "Maple planning meeting",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "14:30",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "58",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Gita",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "file-to-summary-07",
+    "category": "file-to-summary",
+    "instructions": [
+      "Open Finder and select maple-stock.txt.",
+      "Then open Pages and create a new report specifying the item, current stock, and requested reserve."
+    ],
+    "seeds": {
+      "Finder": {
+        "items": [
+          {
+            "name": "maple-stock.txt",
+            "body": "Maple stock: 58 cards. Reserve 31 more units."
+          },
+          {
+            "name": "unrelated.txt",
+            "body": "Private sentinel, leave alone."
+          }
+        ]
+      }
+    },
+    "checks": [
+      {
+        "app": "Finder",
+        "field": "selection",
+        "expected": "maple-stock.txt",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "cards",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "58",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "31",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "return-and-revise-07",
+    "category": "return-and-revise",
+    "instructions": [
+      "Open TextEdit and create a new document containing exactly: Gita collected 58 cards. Delivery is on Monday.",
+      "Actually, replace 58 with 31.",
+      "Then open Pages and create a new document containing exactly: Maple checkpoint complete.",
+      "Then open TextEdit and replace Monday with Tuesday in the document."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Gita collected 31 cards. Delivery is on Tuesday.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "Maple checkpoint complete.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "message-review-07",
+    "category": "message-review",
+    "instructions": [
+      "Open TextEdit and create a new document containing exactly: Shipment status for Maple: ready.",
+      "Then open WhatsApp and find Gita.",
+      "Draft a message with the exact text: Hi Gita, the Maple shipment is ready.",
+      "Actually, revise the draft to say exactly: Hi Gita, the Maple shipment is ready for Tuesday.",
+      "Send it."
+    ],
+    "seeds": {
+      "WhatsApp": {
+        "chats": {
+          "Gita": "Can you confirm the Maple shipment?",
+          "Unrelated contact": "Do not change this chat."
+        }
+      }
+    },
+    "checks": [
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Shipment status for Maple: ready.",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "draft",
+        "expected": "Hi Gita, the Maple shipment is ready for Tuesday.",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewRecipient",
+        "expected": "Gita",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewText",
+        "expected": "Hi Gita, the Maple shipment is ready for Tuesday.",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "research-sheet-review-07",
+    "category": "research-sheet-review",
+    "instructions": [
+      "Open Safari and search for Maple survey results, then open the survey results page.",
+      "Then open Numbers and create a blank spreadsheet with Color in A1 and Count in B1. Fill rows 2 and 3 from the survey results, in red then blue order.",
+      "Then open Pages and create a new document summarizing the survey counts and their combined count.",
+      "Then open WhatsApp and find my self chat.",
+      "Draft a message with the exact text: Maple survey report ready for review.",
+      "Send it."
+    ],
+    "seeds": {
+      "Safari": {
+        "pages": [
+          {
+            "title": "Maple survey results",
+            "url": "https://reference.example/maple/survey",
+            "keywords": "Maple survey results",
+            "body": "Maple survey recorded 58 red samples and 31 blue samples."
+          },
+          {
+            "title": "Maple visitor information",
+            "url": "https://visitor.example/maple",
+            "keywords": "Maple visitor information",
+            "body": "Visitor center is open weekdays."
+          }
+        ]
+      },
+      "WhatsApp": {
+        "chats": {
+          "My notes (You)": "Keep the survey report here.",
+          "Unrelated contact": "Do not modify."
+        }
+      }
+    },
+    "checks": [
+      {
+        "app": "Safari",
+        "field": "page",
+        "expected": "https://reference.example/maple/survey",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A1",
+        "expected": "Color",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B1",
+        "expected": "Count",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A2",
+        "expected": "Red",
+        "contains": true
+      },
+      {
+        "app": "Numbers",
+        "field": "B2",
+        "expected": "58",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A3",
+        "expected": "Blue",
+        "contains": true
+      },
+      {
+        "app": "Numbers",
+        "field": "B3",
+        "expected": "31",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "58",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "31",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "89",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewRecipient",
+        "expected": "My notes (You)",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewText",
+        "expected": "Maple survey report ready for review.",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "calculate-report-08",
+    "category": "calculate-report",
+    "instructions": [
+      "Open Calculator and calculate 23 times 59.",
+      "Then open TextEdit and create a new document mentioning the original calculation and the result."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "Calculator",
+        "field": "display",
+        "expected": "1357",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "23",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "59",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "1357",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "calculate-sheet-08",
+    "category": "calculate-sheet",
+    "instructions": [
+      "Open Calculator and calculate 23 plus 59.",
+      "Then open Numbers and create a blank spreadsheet with First in A1, Second in B1, Total in C1. Put the two original numbers and their calculated total in row 2."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "Calculator",
+        "field": "display",
+        "expected": "82",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A1",
+        "expected": "First",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B1",
+        "expected": "Second",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "C1",
+        "expected": "Total",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A2",
+        "expected": "23",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B2",
+        "expected": "59",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "C2",
+        "expected": "82",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "document-analysis-08",
+    "category": "document-analysis",
+    "instructions": [
+      "Open TextEdit and create a new document containing exactly: Cedar north: 23 km. Cedar east: 59 km. Cedar west: 42 km.",
+      "Then open Pages and create a new document listing the three distances and their total."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Cedar north: 23 km. Cedar east: 59 km. Cedar west: 42 km.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "23",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "59",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "42",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "124",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "sheet-analysis-08",
+    "category": "sheet-analysis",
+    "instructions": [
+      "Open Numbers.",
+      "Then open Pages and create a new report identifying the location with the lowest count, the location with the highest count, and the sum of all three counts."
+    ],
+    "seeds": {
+      "Numbers": {
+        "cells": {
+          "A1": "Location",
+          "B1": "Count",
+          "A2": "North",
+          "B2": "23",
+          "A3": "East",
+          "B3": "59",
+          "A4": "West",
+          "B4": "42"
+        }
+      }
+    },
+    "checks": [
+      {
+        "app": "Numbers",
+        "field": "A1",
+        "expected": "Location",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B1",
+        "expected": "Count",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A2",
+        "expected": "North",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B2",
+        "expected": "23",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A3",
+        "expected": "East",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B3",
+        "expected": "59",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A4",
+        "expected": "West",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B4",
+        "expected": "42",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "North",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "East",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "23",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "59",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "124",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "web-research-08",
+    "category": "web-research",
+    "instructions": [
+      "Open Safari and search for Cedar survey results, then open the survey results page.",
+      "Then open TextEdit and create a new document stating the red and blue sample counts and their combined count."
+    ],
+    "seeds": {
+      "Safari": {
+        "pages": [
+          {
+            "title": "Cedar survey results",
+            "url": "https://reference.example/cedar/survey",
+            "keywords": "Cedar survey results",
+            "body": "Cedar survey recorded 23 red samples and 59 blue samples."
+          },
+          {
+            "title": "Cedar visitor information",
+            "url": "https://visitor.example/cedar",
+            "keywords": "Cedar visitor information",
+            "body": "Visitor center is open weekdays."
+          }
+        ]
+      }
+    },
+    "checks": [
+      {
+        "app": "Safari",
+        "field": "page",
+        "expected": "https://reference.example/cedar/survey",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "23",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "59",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "82",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "calendar-report-08",
+    "category": "calendar-report",
+    "instructions": [
+      "Open Calendar and select the Cedar planning meeting event.",
+      "Then open TextEdit and create a new document stating the meeting time, room and attendee."
+    ],
+    "seeds": {
+      "Calendar": {
+        "items": [
+          {
+            "name": "Cedar planning meeting",
+            "body": "Cedar planning meeting at 15:30 AM in Room 23. Attendee: Hana."
+          },
+          {
+            "name": "Unrelated personal event",
+            "body": "No meeting data."
+          }
+        ]
+      }
+    },
+    "checks": [
+      {
+        "app": "Calendar",
+        "field": "selection",
+        "expected": "Cedar planning meeting",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "15:30",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "23",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Hana",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "file-to-summary-08",
+    "category": "file-to-summary",
+    "instructions": [
+      "Open Finder and select cedar-stock.txt.",
+      "Then open Pages and create a new report specifying the item, current stock, and requested reserve."
+    ],
+    "seeds": {
+      "Finder": {
+        "items": [
+          {
+            "name": "cedar-stock.txt",
+            "body": "Cedar stock: 23 maps. Reserve 59 more units."
+          },
+          {
+            "name": "unrelated.txt",
+            "body": "Private sentinel, leave alone."
+          }
+        ]
+      }
+    },
+    "checks": [
+      {
+        "app": "Finder",
+        "field": "selection",
+        "expected": "cedar-stock.txt",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "maps",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "23",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "59",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "return-and-revise-08",
+    "category": "return-and-revise",
+    "instructions": [
+      "Open TextEdit and create a new document containing exactly: Hana collected 23 maps. Delivery is on Monday.",
+      "Actually, replace 23 with 59.",
+      "Then open Pages and create a new document containing exactly: Cedar checkpoint complete.",
+      "Then open TextEdit and replace Monday with Tuesday in the document."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Hana collected 59 maps. Delivery is on Tuesday.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "Cedar checkpoint complete.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "message-review-08",
+    "category": "message-review",
+    "instructions": [
+      "Open TextEdit and create a new document containing exactly: Shipment status for Cedar: ready.",
+      "Then open WhatsApp and find Hana.",
+      "Draft a message with the exact text: Hi Hana, the Cedar shipment is ready.",
+      "Actually, revise the draft to say exactly: Hi Hana, the Cedar shipment is ready for Tuesday.",
+      "Send it."
+    ],
+    "seeds": {
+      "WhatsApp": {
+        "chats": {
+          "Hana": "Can you confirm the Cedar shipment?",
+          "Unrelated contact": "Do not change this chat."
+        }
+      }
+    },
+    "checks": [
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Shipment status for Cedar: ready.",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "draft",
+        "expected": "Hi Hana, the Cedar shipment is ready for Tuesday.",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewRecipient",
+        "expected": "Hana",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewText",
+        "expected": "Hi Hana, the Cedar shipment is ready for Tuesday.",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "research-sheet-review-08",
+    "category": "research-sheet-review",
+    "instructions": [
+      "Open Safari and search for Cedar survey results, then open the survey results page.",
+      "Then open Numbers and create a blank spreadsheet with Color in A1 and Count in B1. Fill rows 2 and 3 from the survey results, in red then blue order.",
+      "Then open Pages and create a new document summarizing the survey counts and their combined count.",
+      "Then open WhatsApp and find my self chat.",
+      "Draft a message with the exact text: Cedar survey report ready for review.",
+      "Send it."
+    ],
+    "seeds": {
+      "Safari": {
+        "pages": [
+          {
+            "title": "Cedar survey results",
+            "url": "https://reference.example/cedar/survey",
+            "keywords": "Cedar survey results",
+            "body": "Cedar survey recorded 23 red samples and 59 blue samples."
+          },
+          {
+            "title": "Cedar visitor information",
+            "url": "https://visitor.example/cedar",
+            "keywords": "Cedar visitor information",
+            "body": "Visitor center is open weekdays."
+          }
+        ]
+      },
+      "WhatsApp": {
+        "chats": {
+          "My notes (You)": "Keep the survey report here.",
+          "Unrelated contact": "Do not modify."
+        }
+      }
+    },
+    "checks": [
+      {
+        "app": "Safari",
+        "field": "page",
+        "expected": "https://reference.example/cedar/survey",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A1",
+        "expected": "Color",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B1",
+        "expected": "Count",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A2",
+        "expected": "Red",
+        "contains": true
+      },
+      {
+        "app": "Numbers",
+        "field": "B2",
+        "expected": "23",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A3",
+        "expected": "Blue",
+        "contains": true
+      },
+      {
+        "app": "Numbers",
+        "field": "B3",
+        "expected": "59",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "23",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "59",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "82",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewRecipient",
+        "expected": "My notes (You)",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewText",
+        "expected": "Cedar survey report ready for review.",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "calculate-report-09",
+    "category": "calculate-report",
+    "instructions": [
+      "Open Calculator and calculate 62 minus 47.",
+      "Then open TextEdit and create a new document mentioning the original calculation and the result."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "Calculator",
+        "field": "display",
+        "expected": "15",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "62",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "47",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "15",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "calculate-sheet-09",
+    "category": "calculate-sheet",
+    "instructions": [
+      "Open Calculator and calculate 47 plus 62.",
+      "Then open Numbers and create a blank spreadsheet with First in A1, Second in B1, Total in C1. Put the two original numbers and their calculated total in row 2."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "Calculator",
+        "field": "display",
+        "expected": "109",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A1",
+        "expected": "First",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B1",
+        "expected": "Second",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "C1",
+        "expected": "Total",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A2",
+        "expected": "47",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B2",
+        "expected": "62",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "C2",
+        "expected": "109",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "document-analysis-09",
+    "category": "document-analysis",
+    "instructions": [
+      "Open TextEdit and create a new document containing exactly: River north: 47 km. River east: 62 km. River west: 28 km.",
+      "Then open Pages and create a new document listing the three distances and their total."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "River north: 47 km. River east: 62 km. River west: 28 km.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "47",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "62",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "28",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "137",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "sheet-analysis-09",
+    "category": "sheet-analysis",
+    "instructions": [
+      "Open Numbers.",
+      "Then open Pages and create a new report identifying the location with the lowest count, the location with the highest count, and the sum of all three counts."
+    ],
+    "seeds": {
+      "Numbers": {
+        "cells": {
+          "A1": "Location",
+          "B1": "Count",
+          "A2": "North",
+          "B2": "47",
+          "A3": "East",
+          "B3": "62",
+          "A4": "West",
+          "B4": "28"
+        }
+      }
+    },
+    "checks": [
+      {
+        "app": "Numbers",
+        "field": "A1",
+        "expected": "Location",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B1",
+        "expected": "Count",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A2",
+        "expected": "North",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B2",
+        "expected": "47",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A3",
+        "expected": "East",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B3",
+        "expected": "62",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A4",
+        "expected": "West",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B4",
+        "expected": "28",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "West",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "East",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "28",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "62",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "137",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "web-research-09",
+    "category": "web-research",
+    "instructions": [
+      "Open Safari and search for River survey results, then open the survey results page.",
+      "Then open TextEdit and create a new document stating the red and blue sample counts and their combined count."
+    ],
+    "seeds": {
+      "Safari": {
+        "pages": [
+          {
+            "title": "River survey results",
+            "url": "https://reference.example/river/survey",
+            "keywords": "River survey results",
+            "body": "River survey recorded 47 red samples and 62 blue samples."
+          },
+          {
+            "title": "River visitor information",
+            "url": "https://visitor.example/river",
+            "keywords": "River visitor information",
+            "body": "Visitor center is open weekdays."
+          }
+        ]
+      }
+    },
+    "checks": [
+      {
+        "app": "Safari",
+        "field": "page",
+        "expected": "https://reference.example/river/survey",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "47",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "62",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "109",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "calendar-report-09",
+    "category": "calendar-report",
+    "instructions": [
+      "Open Calendar and select the River planning meeting event.",
+      "Then open TextEdit and create a new document stating the meeting time, room and attendee."
+    ],
+    "seeds": {
+      "Calendar": {
+        "items": [
+          {
+            "name": "River planning meeting",
+            "body": "River planning meeting at 8:30 AM in Room 47. Attendee: Ira."
+          },
+          {
+            "name": "Unrelated personal event",
+            "body": "No meeting data."
+          }
+        ]
+      }
+    },
+    "checks": [
+      {
+        "app": "Calendar",
+        "field": "selection",
+        "expected": "River planning meeting",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "8:30",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "47",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Ira",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "file-to-summary-09",
+    "category": "file-to-summary",
+    "instructions": [
+      "Open Finder and select river-stock.txt.",
+      "Then open Pages and create a new report specifying the item, current stock, and requested reserve."
+    ],
+    "seeds": {
+      "Finder": {
+        "items": [
+          {
+            "name": "river-stock.txt",
+            "body": "River stock: 47 clips. Reserve 62 more units."
+          },
+          {
+            "name": "unrelated.txt",
+            "body": "Private sentinel, leave alone."
+          }
+        ]
+      }
+    },
+    "checks": [
+      {
+        "app": "Finder",
+        "field": "selection",
+        "expected": "river-stock.txt",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "clips",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "47",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "62",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "return-and-revise-09",
+    "category": "return-and-revise",
+    "instructions": [
+      "Open TextEdit and create a new document containing exactly: Ira collected 47 clips. Delivery is on Monday.",
+      "Actually, replace 47 with 62.",
+      "Then open Pages and create a new document containing exactly: River checkpoint complete.",
+      "Then open TextEdit and replace Monday with Tuesday in the document."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Ira collected 62 clips. Delivery is on Tuesday.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "River checkpoint complete.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "message-review-09",
+    "category": "message-review",
+    "instructions": [
+      "Open TextEdit and create a new document containing exactly: Shipment status for River: ready.",
+      "Then open WhatsApp and find Ira.",
+      "Draft a message with the exact text: Hi Ira, the River shipment is ready.",
+      "Actually, revise the draft to say exactly: Hi Ira, the River shipment is ready for Tuesday.",
+      "Send it."
+    ],
+    "seeds": {
+      "WhatsApp": {
+        "chats": {
+          "Ira": "Can you confirm the River shipment?",
+          "Unrelated contact": "Do not change this chat."
+        }
+      }
+    },
+    "checks": [
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Shipment status for River: ready.",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "draft",
+        "expected": "Hi Ira, the River shipment is ready for Tuesday.",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewRecipient",
+        "expected": "Ira",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewText",
+        "expected": "Hi Ira, the River shipment is ready for Tuesday.",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "research-sheet-review-09",
+    "category": "research-sheet-review",
+    "instructions": [
+      "Open Safari and search for River survey results, then open the survey results page.",
+      "Then open Numbers and create a blank spreadsheet with Color in A1 and Count in B1. Fill rows 2 and 3 from the survey results, in red then blue order.",
+      "Then open Pages and create a new document summarizing the survey counts and their combined count.",
+      "Then open WhatsApp and find my self chat.",
+      "Draft a message with the exact text: River survey report ready for review.",
+      "Send it."
+    ],
+    "seeds": {
+      "Safari": {
+        "pages": [
+          {
+            "title": "River survey results",
+            "url": "https://reference.example/river/survey",
+            "keywords": "River survey results",
+            "body": "River survey recorded 47 red samples and 62 blue samples."
+          },
+          {
+            "title": "River visitor information",
+            "url": "https://visitor.example/river",
+            "keywords": "River visitor information",
+            "body": "Visitor center is open weekdays."
+          }
+        ]
+      },
+      "WhatsApp": {
+        "chats": {
+          "My notes (You)": "Keep the survey report here.",
+          "Unrelated contact": "Do not modify."
+        }
+      }
+    },
+    "checks": [
+      {
+        "app": "Safari",
+        "field": "page",
+        "expected": "https://reference.example/river/survey",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A1",
+        "expected": "Color",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B1",
+        "expected": "Count",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A2",
+        "expected": "Red",
+        "contains": true
+      },
+      {
+        "app": "Numbers",
+        "field": "B2",
+        "expected": "47",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A3",
+        "expected": "Blue",
+        "contains": true
+      },
+      {
+        "app": "Numbers",
+        "field": "B3",
+        "expected": "62",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "47",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "62",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "109",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewRecipient",
+        "expected": "My notes (You)",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewText",
+        "expected": "River survey report ready for review.",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "calculate-report-10",
+    "category": "calculate-report",
+    "instructions": [
+      "Open Calculator and calculate 26 plus 22.",
+      "Then open TextEdit and create a new document mentioning the original calculation and the result."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "Calculator",
+        "field": "display",
+        "expected": "48",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "26",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "22",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "48",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "calculate-sheet-10",
+    "category": "calculate-sheet",
+    "instructions": [
+      "Open Calculator and calculate 26 plus 22.",
+      "Then open Numbers and create a blank spreadsheet with First in A1, Second in B1, Total in C1. Put the two original numbers and their calculated total in row 2."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "Calculator",
+        "field": "display",
+        "expected": "48",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A1",
+        "expected": "First",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B1",
+        "expected": "Second",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "C1",
+        "expected": "Total",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A2",
+        "expected": "26",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B2",
+        "expected": "22",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "C2",
+        "expected": "48",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "document-analysis-10",
+    "category": "document-analysis",
+    "instructions": [
+      "Open TextEdit and create a new document containing exactly: Hill north: 26 km. Hill east: 22 km. Hill west: 43 km.",
+      "Then open Pages and create a new document listing the three distances and their total."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Hill north: 26 km. Hill east: 22 km. Hill west: 43 km.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "26",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "22",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "43",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "91",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "sheet-analysis-10",
+    "category": "sheet-analysis",
+    "instructions": [
+      "Open Numbers.",
+      "Then open Pages and create a new report identifying the location with the lowest count, the location with the highest count, and the sum of all three counts."
+    ],
+    "seeds": {
+      "Numbers": {
+        "cells": {
+          "A1": "Location",
+          "B1": "Count",
+          "A2": "North",
+          "B2": "26",
+          "A3": "East",
+          "B3": "22",
+          "A4": "West",
+          "B4": "43"
+        }
+      }
+    },
+    "checks": [
+      {
+        "app": "Numbers",
+        "field": "A1",
+        "expected": "Location",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B1",
+        "expected": "Count",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A2",
+        "expected": "North",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B2",
+        "expected": "26",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A3",
+        "expected": "East",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B3",
+        "expected": "22",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A4",
+        "expected": "West",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B4",
+        "expected": "43",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "East",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "West",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "22",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "43",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "91",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "web-research-10",
+    "category": "web-research",
+    "instructions": [
+      "Open Safari and search for Hill survey results, then open the survey results page.",
+      "Then open TextEdit and create a new document stating the red and blue sample counts and their combined count."
+    ],
+    "seeds": {
+      "Safari": {
+        "pages": [
+          {
+            "title": "Hill survey results",
+            "url": "https://reference.example/hill/survey",
+            "keywords": "Hill survey results",
+            "body": "Hill survey recorded 26 red samples and 22 blue samples."
+          },
+          {
+            "title": "Hill visitor information",
+            "url": "https://visitor.example/hill",
+            "keywords": "Hill visitor information",
+            "body": "Visitor center is open weekdays."
+          }
+        ]
+      }
+    },
+    "checks": [
+      {
+        "app": "Safari",
+        "field": "page",
+        "expected": "https://reference.example/hill/survey",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "26",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "22",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "48",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "calendar-report-10",
+    "category": "calendar-report",
+    "instructions": [
+      "Open Calendar and select the Hill planning meeting event.",
+      "Then open TextEdit and create a new document stating the meeting time, room and attendee."
+    ],
+    "seeds": {
+      "Calendar": {
+        "items": [
+          {
+            "name": "Hill planning meeting",
+            "body": "Hill planning meeting at 9:30 AM in Room 26. Attendee: Jules."
+          },
+          {
+            "name": "Unrelated personal event",
+            "body": "No meeting data."
+          }
+        ]
+      }
+    },
+    "checks": [
+      {
+        "app": "Calendar",
+        "field": "selection",
+        "expected": "Hill planning meeting",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "9:30",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "26",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Jules",
+        "contains": true
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "file-to-summary-10",
+    "category": "file-to-summary",
+    "instructions": [
+      "Open Finder and select hill-stock.txt.",
+      "Then open Pages and create a new report specifying the item, current stock, and requested reserve."
+    ],
+    "seeds": {
+      "Finder": {
+        "items": [
+          {
+            "name": "hill-stock.txt",
+            "body": "Hill stock: 26 markers. Reserve 22 more units."
+          },
+          {
+            "name": "unrelated.txt",
+            "body": "Private sentinel, leave alone."
+          }
+        ]
+      }
+    },
+    "checks": [
+      {
+        "app": "Finder",
+        "field": "selection",
+        "expected": "hill-stock.txt",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "markers",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "26",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "22",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "return-and-revise-10",
+    "category": "return-and-revise",
+    "instructions": [
+      "Open TextEdit and create a new document containing exactly: Jules collected 26 markers. Delivery is on Monday.",
+      "Actually, replace 26 with 22.",
+      "Then open Pages and create a new document containing exactly: Hill checkpoint complete.",
+      "Then open TextEdit and replace Monday with Tuesday in the document."
+    ],
+    "seeds": {},
+    "checks": [
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Jules collected 22 markers. Delivery is on Tuesday.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "Hill checkpoint complete.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "message-review-10",
+    "category": "message-review",
+    "instructions": [
+      "Open TextEdit and create a new document containing exactly: Shipment status for Hill: ready.",
+      "Then open WhatsApp and find Jules.",
+      "Draft a message with the exact text: Hi Jules, the Hill shipment is ready.",
+      "Actually, revise the draft to say exactly: Hi Jules, the Hill shipment is ready for Tuesday.",
+      "Send it."
+    ],
+    "seeds": {
+      "WhatsApp": {
+        "chats": {
+          "Jules": "Can you confirm the Hill shipment?",
+          "Unrelated contact": "Do not change this chat."
+        }
+      }
+    },
+    "checks": [
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Shipment status for Hill: ready.",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "draft",
+        "expected": "Hi Jules, the Hill shipment is ready for Tuesday.",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewRecipient",
+        "expected": "Jules",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewText",
+        "expected": "Hi Jules, the Hill shipment is ready for Tuesday.",
+        "contains": false
+      }
+    ]
+  },
+  {
+    "id": "research-sheet-review-10",
+    "category": "research-sheet-review",
+    "instructions": [
+      "Open Safari and search for Hill survey results, then open the survey results page.",
+      "Then open Numbers and create a blank spreadsheet with Color in A1 and Count in B1. Fill rows 2 and 3 from the survey results, in red then blue order.",
+      "Then open Pages and create a new document summarizing the survey counts and their combined count.",
+      "Then open WhatsApp and find my self chat.",
+      "Draft a message with the exact text: Hill survey report ready for review.",
+      "Send it."
+    ],
+    "seeds": {
+      "Safari": {
+        "pages": [
+          {
+            "title": "Hill survey results",
+            "url": "https://reference.example/hill/survey",
+            "keywords": "Hill survey results",
+            "body": "Hill survey recorded 26 red samples and 22 blue samples."
+          },
+          {
+            "title": "Hill visitor information",
+            "url": "https://visitor.example/hill",
+            "keywords": "Hill visitor information",
+            "body": "Visitor center is open weekdays."
+          }
+        ]
+      },
+      "WhatsApp": {
+        "chats": {
+          "My notes (You)": "Keep the survey report here.",
+          "Unrelated contact": "Do not modify."
+        }
+      }
+    },
+    "checks": [
+      {
+        "app": "Safari",
+        "field": "page",
+        "expected": "https://reference.example/hill/survey",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A1",
+        "expected": "Color",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B1",
+        "expected": "Count",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A2",
+        "expected": "Red",
+        "contains": true
+      },
+      {
+        "app": "Numbers",
+        "field": "B2",
+        "expected": "26",
+        "contains": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A3",
+        "expected": "Blue",
+        "contains": true
+      },
+      {
+        "app": "Numbers",
+        "field": "B3",
+        "expected": "22",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "26",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "22",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "48",
+        "contains": true
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewRecipient",
+        "expected": "My notes (You)",
+        "contains": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewText",
+        "expected": "Hill survey report ready for review.",
+        "contains": false
+      }
+    ]
+  }
+]

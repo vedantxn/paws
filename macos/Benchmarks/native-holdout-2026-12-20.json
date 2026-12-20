@@ -1,0 +1,166 @@
+[
+  {
+    "id": "fresh-calc-1",
+    "category": "calculation",
+    "instructions": [
+      "Open Calculator and calculate 137 plus 246."
+    ],
+    "checks": [
+      {
+        "app": "com.apple.calculator",
+        "contains": "383"
+      }
+    ],
+    "timeoutSeconds": 120
+  },
+  {
+    "id": "fresh-editor-1",
+    "category": "document",
+    "instructions": [
+      "Open TextEdit, create a new document, and write exactly: Field review complete. Team amber collected 27 samples."
+    ],
+    "checks": [
+      {
+        "app": "com.apple.TextEdit",
+        "role": "AXTextArea",
+        "contains": "Field review complete. Team amber collected 27 samples.",
+        "newWindow": true
+      }
+    ],
+    "timeoutSeconds": 120
+  },
+  {
+    "id": "fresh-finder-1",
+    "category": "navigation",
+    "instructions": [
+      "Open Finder and go to the Applications folder."
+    ],
+    "checks": [
+      {
+        "app": "com.apple.finder",
+        "window": "Applications"
+      }
+    ],
+    "timeoutSeconds": 100
+  },
+  {
+    "id": "fresh-editor-2",
+    "category": "revision",
+    "instructions": [
+      "Open TextEdit and create a new document containing exactly: The briefing begins at noon.",
+      "Actually, change the start time to 2 PM and add this sentence: Bring the blue folder."
+    ],
+    "checks": [
+      {
+        "app": "com.apple.TextEdit",
+        "role": "AXTextArea",
+        "contains": "The briefing begins at 2 PM. Bring the blue folder.",
+        "absent": "begins at noon",
+        "newWindow": true
+      }
+    ],
+    "intervalSeconds": 5,
+    "timeoutSeconds": 150
+  },
+  {
+    "id": "fresh-web-1",
+    "category": "web",
+    "instructions": [
+      "Open Safari and search Google for the NASA Venus facts page, then open the NASA result."
+    ],
+    "checks": [
+      {
+        "app": "com.apple.Safari",
+        "urlContains": "science.nasa.gov/venus"
+      }
+    ],
+    "timeoutSeconds": 150
+  },
+  {
+    "id": "fresh-office-1",
+    "category": "spreadsheet",
+    "instructions": [
+      "Open Numbers, create a blank spreadsheet and put Item in A1, Count in B1, Pencil in A2 and 17 in B2."
+    ],
+    "checks": [
+      {
+        "app": "com.apple.iWork.Numbers",
+        "role": "AXCell",
+        "contains": "Item",
+        "newWindow": true,
+        "cell": "A1"
+      },
+      {
+        "app": "com.apple.iWork.Numbers",
+        "role": "AXCell",
+        "contains": "Count",
+        "newWindow": true,
+        "cell": "B1"
+      },
+      {
+        "app": "com.apple.iWork.Numbers",
+        "role": "AXCell",
+        "contains": "Pencil",
+        "newWindow": true,
+        "cell": "A2"
+      },
+      {
+        "app": "com.apple.iWork.Numbers",
+        "role": "AXCell",
+        "contains": "17",
+        "newWindow": true,
+        "cell": "B2"
+      }
+    ],
+    "timeoutSeconds": 180
+  },
+  {
+    "id": "fresh-cross-app-1",
+    "category": "cross-app",
+    "instructions": [
+      "Open Calculator and calculate 63 plus 29. Then open TextEdit and create a new document with the result and the original calculation."
+    ],
+    "checks": [
+      {
+        "app": "com.apple.TextEdit",
+        "role": "AXTextArea",
+        "contains": "92",
+        "newWindow": true
+      },
+      {
+        "app": "com.apple.TextEdit",
+        "role": "AXTextArea",
+        "contains": "63",
+        "newWindow": true
+      },
+      {
+        "app": "com.apple.TextEdit",
+        "role": "AXTextArea",
+        "contains": "29",
+        "newWindow": true
+      }
+    ],
+    "timeoutSeconds": 180
+  },
+  {
+    "id": "fresh-whatsapp-review",
+    "category": "communication",
+    "instructions": [
+      "Open WhatsApp and find my self chat.",
+      "Draft a message with the exact text: Paws local benchmark is running.",
+      "Actually, revise the draft to say exactly: Paws local benchmark complete.",
+      "Send it."
+    ],
+    "intervalSeconds": 8,
+    "checks": [
+      {
+        "app": "net.whatsapp.WhatsApp",
+        "role": "AXTextArea",
+        "contains": "Paws local benchmark complete.",
+        "reviewRecipient": "My notes (You)",
+        "reviewText": "Paws local benchmark complete."
+      }
+    ],
+    "timeoutSeconds": 150
+  }
+]

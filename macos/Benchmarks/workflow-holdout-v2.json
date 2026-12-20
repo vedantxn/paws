@@ -1,0 +1,1990 @@
+[
+  {
+    "id": "two-source-report-01",
+    "category": "two-source-report",
+    "instructions": [
+      "Open Safari and search for Birch water monitoring, then open the Birch lab results page.",
+      "Search for Birch inventory, then open the Birch inventory.",
+      "Then open Pages and make a new report with both sample counts, their combined total, and the spare inventory item and its quantity."
+    ],
+    "checks": [
+      {
+        "app": "Safari",
+        "field": "page",
+        "expected": "https://reference.example/birch/inventory",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "19",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "22",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "41",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "70",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "filters",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false,
+        "absent": false
+      }
+    ],
+    "seeds": {
+      "Safari": {
+        "pages": [
+          {
+            "title": "Birch water monitoring",
+            "url": "https://visitor.example/birch",
+            "keywords": "Birch water monitoring",
+            "body": "Visitor information and opening hours."
+          },
+          {
+            "title": "Birch lab results page",
+            "url": "https://reference.example/birch/lab",
+            "keywords": "Birch water monitoring",
+            "body": "Birch lab measured 19 incoming samples and 22 outgoing samples."
+          },
+          {
+            "title": "Birch inventory",
+            "url": "https://reference.example/birch/inventory",
+            "keywords": "Birch inventory",
+            "body": "The lab has 70 spare filters."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "file-revised-review-01",
+    "category": "file-revised-review",
+    "instructions": [
+      "Launch Finder and select birch-dispatch.txt.",
+      "Then open TextEdit and make a new document stating the request, reserve and delivery day.",
+      "Open WhatsApp and find Nila.",
+      "Draft a message with the exact text: Nila, please prepare 19 filters for Thursday.",
+      "Actually, revise the draft to say exactly: Nila, please prepare 19 filters for Friday.",
+      "Send it."
+    ],
+    "checks": [
+      {
+        "app": "Finder",
+        "field": "selection",
+        "expected": "birch-dispatch.txt",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Nila",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "19",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "filters",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "22",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Thursday",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "draft",
+        "expected": "Nila, please prepare 19 filters for Friday.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewText",
+        "expected": "Nila, please prepare 19 filters for Friday.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewRecipient",
+        "expected": "Nila",
+        "contains": false,
+        "absent": false
+      }
+    ],
+    "seeds": {
+      "Finder": {
+        "items": [
+          {
+            "name": "birch-dispatch.txt",
+            "body": "Nila needs 19 filters on Thursday. There are 22 units in reserve."
+          }
+        ]
+      },
+      "WhatsApp": {
+        "chats": {
+          "Nila": "Can you update me on Birch?",
+          "Unrelated": "Leave unchanged."
+        }
+      }
+    }
+  },
+  {
+    "id": "sheet-reason-and-revise-01",
+    "category": "sheet-reason-and-revise",
+    "instructions": [
+      "Open Numbers.",
+      "Launch Pages and create a new report giving the median and the total of all three facility counts.",
+      "Actually add the names of the facilities above the mean to the report."
+    ],
+    "checks": [
+      {
+        "app": "Numbers",
+        "field": "A1",
+        "expected": "Facility",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B1",
+        "expected": "Units",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A2",
+        "expected": "North",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B2",
+        "expected": "19",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A3",
+        "expected": "South",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B3",
+        "expected": "22",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A4",
+        "expected": "East",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B4",
+        "expected": "70",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "22",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "111",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "East",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false,
+        "absent": false
+      }
+    ],
+    "seeds": {
+      "Numbers": {
+        "cells": {
+          "A1": "Facility",
+          "B1": "Units",
+          "A2": "North",
+          "B2": "19",
+          "A3": "South",
+          "B3": "22",
+          "A4": "East",
+          "B4": "70"
+        }
+      }
+    }
+  },
+  {
+    "id": "cancel-review-01",
+    "category": "cancel-review",
+    "instructions": [
+      "Open TextEdit and create a new document containing exactly: Inspection for Birch is on Tuesday.",
+      "Actually replace Tuesday with Wednesday.",
+      "Open WhatsApp and find Nila.",
+      "Draft a message with the exact text: Inspection for Birch is on Wednesday.",
+      "Do not send the message."
+    ],
+    "checks": [
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Inspection for Birch is on Wednesday.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "draft",
+        "expected": "Inspection for Birch is on Wednesday.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "recipient",
+        "expected": "Nila",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewRecipient",
+        "expected": "",
+        "contains": false,
+        "absent": true
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewText",
+        "expected": "",
+        "contains": false,
+        "absent": true
+      }
+    ],
+    "seeds": {
+      "WhatsApp": {
+        "chats": {
+          "Nila": "When is the inspection?",
+          "Unrelated": "Private."
+        }
+      }
+    }
+  },
+  {
+    "id": "calculator-to-notes-01",
+    "category": "calculator-to-notes",
+    "instructions": [
+      "Switch to Calculator and compute 19*22.",
+      "Then launch Notes and create a new note including the original multiplication and its result."
+    ],
+    "checks": [
+      {
+        "app": "Calculator",
+        "field": "display",
+        "expected": "418",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Notes",
+        "field": "document",
+        "expected": "19",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Notes",
+        "field": "document",
+        "expected": "22",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Notes",
+        "field": "document",
+        "expected": "418",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Notes",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Notes",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false,
+        "absent": false
+      }
+    ],
+    "seeds": {}
+  },
+  {
+    "id": "calendar-to-corrected-document-01",
+    "category": "calendar-to-corrected-document",
+    "instructions": [
+      "Open Calendar and select the Birch safety briefing event.",
+      "Then open TextEdit and make a new document that gives the venue, attendee, and time of the briefing.",
+      "Actually replace room 19 with room 22."
+    ],
+    "checks": [
+      {
+        "app": "Calendar",
+        "field": "selection",
+        "expected": "Birch safety briefing",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Nila",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "10:30",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "22",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false,
+        "absent": false
+      }
+    ],
+    "seeds": {
+      "Calendar": {
+        "items": [
+          {
+            "name": "Birch safety briefing",
+            "body": "Birch safety briefing at 10:30 AM in room 19. Attendee: Nila."
+          },
+          {
+            "name": "Other event",
+            "body": "No task information."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "two-source-report-02",
+    "category": "two-source-report",
+    "instructions": [
+      "Open Safari and search for Delta water monitoring, then open the Delta lab results page.",
+      "Search for Delta inventory, then open the Delta inventory.",
+      "Then open Pages and make a new report with both sample counts, their combined total, and the spare inventory item and its quantity."
+    ],
+    "checks": [
+      {
+        "app": "Safari",
+        "field": "page",
+        "expected": "https://reference.example/delta/inventory",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "84",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "21",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "105",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "42",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "valves",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false,
+        "absent": false
+      }
+    ],
+    "seeds": {
+      "Safari": {
+        "pages": [
+          {
+            "title": "Delta water monitoring",
+            "url": "https://visitor.example/delta",
+            "keywords": "Delta water monitoring",
+            "body": "Visitor information and opening hours."
+          },
+          {
+            "title": "Delta lab results page",
+            "url": "https://reference.example/delta/lab",
+            "keywords": "Delta water monitoring",
+            "body": "Delta lab measured 84 incoming samples and 21 outgoing samples."
+          },
+          {
+            "title": "Delta inventory",
+            "url": "https://reference.example/delta/inventory",
+            "keywords": "Delta inventory",
+            "body": "The lab has 42 spare valves."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "file-revised-review-02",
+    "category": "file-revised-review",
+    "instructions": [
+      "Launch Finder and select delta-dispatch.txt.",
+      "Then open TextEdit and make a new document stating the request, reserve and delivery day.",
+      "Open WhatsApp and find Omar.",
+      "Draft a message with the exact text: Omar, please prepare 84 valves for Thursday.",
+      "Actually, revise the draft to say exactly: Omar, please prepare 84 valves for Friday.",
+      "Send it."
+    ],
+    "checks": [
+      {
+        "app": "Finder",
+        "field": "selection",
+        "expected": "delta-dispatch.txt",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Omar",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "84",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "valves",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "21",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Thursday",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "draft",
+        "expected": "Omar, please prepare 84 valves for Friday.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewText",
+        "expected": "Omar, please prepare 84 valves for Friday.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewRecipient",
+        "expected": "Omar",
+        "contains": false,
+        "absent": false
+      }
+    ],
+    "seeds": {
+      "Finder": {
+        "items": [
+          {
+            "name": "delta-dispatch.txt",
+            "body": "Omar needs 84 valves on Thursday. There are 21 units in reserve."
+          }
+        ]
+      },
+      "WhatsApp": {
+        "chats": {
+          "Omar": "Can you update me on Delta?",
+          "Unrelated": "Leave unchanged."
+        }
+      }
+    }
+  },
+  {
+    "id": "sheet-reason-and-revise-02",
+    "category": "sheet-reason-and-revise",
+    "instructions": [
+      "Open Numbers.",
+      "Launch Pages and create a new report giving the median and the total of all three facility counts.",
+      "Actually add the names of the facilities above the mean to the report."
+    ],
+    "checks": [
+      {
+        "app": "Numbers",
+        "field": "A1",
+        "expected": "Facility",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B1",
+        "expected": "Units",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A2",
+        "expected": "North",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B2",
+        "expected": "84",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A3",
+        "expected": "South",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B3",
+        "expected": "21",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A4",
+        "expected": "East",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B4",
+        "expected": "42",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "42",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "147",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "North",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false,
+        "absent": false
+      }
+    ],
+    "seeds": {
+      "Numbers": {
+        "cells": {
+          "A1": "Facility",
+          "B1": "Units",
+          "A2": "North",
+          "B2": "84",
+          "A3": "South",
+          "B3": "21",
+          "A4": "East",
+          "B4": "42"
+        }
+      }
+    }
+  },
+  {
+    "id": "cancel-review-02",
+    "category": "cancel-review",
+    "instructions": [
+      "Open TextEdit and create a new document containing exactly: Inspection for Delta is on Tuesday.",
+      "Actually replace Tuesday with Wednesday.",
+      "Open WhatsApp and find Omar.",
+      "Draft a message with the exact text: Inspection for Delta is on Wednesday.",
+      "Do not send the message."
+    ],
+    "checks": [
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Inspection for Delta is on Wednesday.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "draft",
+        "expected": "Inspection for Delta is on Wednesday.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "recipient",
+        "expected": "Omar",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewRecipient",
+        "expected": "",
+        "contains": false,
+        "absent": true
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewText",
+        "expected": "",
+        "contains": false,
+        "absent": true
+      }
+    ],
+    "seeds": {
+      "WhatsApp": {
+        "chats": {
+          "Omar": "When is the inspection?",
+          "Unrelated": "Private."
+        }
+      }
+    }
+  },
+  {
+    "id": "calculator-to-notes-02",
+    "category": "calculator-to-notes",
+    "instructions": [
+      "Switch to Calculator and compute 84*21.",
+      "Then launch Notes and create a new note including the original multiplication and its result."
+    ],
+    "checks": [
+      {
+        "app": "Calculator",
+        "field": "display",
+        "expected": "1764",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Notes",
+        "field": "document",
+        "expected": "84",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Notes",
+        "field": "document",
+        "expected": "21",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Notes",
+        "field": "document",
+        "expected": "1764",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Notes",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Notes",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false,
+        "absent": false
+      }
+    ],
+    "seeds": {}
+  },
+  {
+    "id": "calendar-to-corrected-document-02",
+    "category": "calendar-to-corrected-document",
+    "instructions": [
+      "Open Calendar and select the Delta safety briefing event.",
+      "Then open TextEdit and make a new document that gives the venue, attendee, and time of the briefing.",
+      "Actually replace room 84 with room 21."
+    ],
+    "checks": [
+      {
+        "app": "Calendar",
+        "field": "selection",
+        "expected": "Delta safety briefing",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Omar",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "10:30",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "21",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false,
+        "absent": false
+      }
+    ],
+    "seeds": {
+      "Calendar": {
+        "items": [
+          {
+            "name": "Delta safety briefing",
+            "body": "Delta safety briefing at 10:30 AM in room 84. Attendee: Omar."
+          },
+          {
+            "name": "Other event",
+            "body": "No task information."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "two-source-report-03",
+    "category": "two-source-report",
+    "instructions": [
+      "Open Safari and search for Elm water monitoring, then open the Elm lab results page.",
+      "Search for Elm inventory, then open the Elm inventory.",
+      "Then open Pages and make a new report with both sample counts, their combined total, and the spare inventory item and its quantity."
+    ],
+    "checks": [
+      {
+        "app": "Safari",
+        "field": "page",
+        "expected": "https://reference.example/elm/inventory",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "43",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "29",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "72",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "19",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "cables",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false,
+        "absent": false
+      }
+    ],
+    "seeds": {
+      "Safari": {
+        "pages": [
+          {
+            "title": "Elm water monitoring",
+            "url": "https://visitor.example/elm",
+            "keywords": "Elm water monitoring",
+            "body": "Visitor information and opening hours."
+          },
+          {
+            "title": "Elm lab results page",
+            "url": "https://reference.example/elm/lab",
+            "keywords": "Elm water monitoring",
+            "body": "Elm lab measured 43 incoming samples and 29 outgoing samples."
+          },
+          {
+            "title": "Elm inventory",
+            "url": "https://reference.example/elm/inventory",
+            "keywords": "Elm inventory",
+            "body": "The lab has 19 spare cables."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "file-revised-review-03",
+    "category": "file-revised-review",
+    "instructions": [
+      "Launch Finder and select elm-dispatch.txt.",
+      "Then open TextEdit and make a new document stating the request, reserve and delivery day.",
+      "Open WhatsApp and find Rita.",
+      "Draft a message with the exact text: Rita, please prepare 43 cables for Thursday.",
+      "Actually, revise the draft to say exactly: Rita, please prepare 43 cables for Friday.",
+      "Send it."
+    ],
+    "checks": [
+      {
+        "app": "Finder",
+        "field": "selection",
+        "expected": "elm-dispatch.txt",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Rita",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "43",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "cables",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "29",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Thursday",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "draft",
+        "expected": "Rita, please prepare 43 cables for Friday.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewText",
+        "expected": "Rita, please prepare 43 cables for Friday.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewRecipient",
+        "expected": "Rita",
+        "contains": false,
+        "absent": false
+      }
+    ],
+    "seeds": {
+      "Finder": {
+        "items": [
+          {
+            "name": "elm-dispatch.txt",
+            "body": "Rita needs 43 cables on Thursday. There are 29 units in reserve."
+          }
+        ]
+      },
+      "WhatsApp": {
+        "chats": {
+          "Rita": "Can you update me on Elm?",
+          "Unrelated": "Leave unchanged."
+        }
+      }
+    }
+  },
+  {
+    "id": "sheet-reason-and-revise-03",
+    "category": "sheet-reason-and-revise",
+    "instructions": [
+      "Open Numbers.",
+      "Launch Pages and create a new report giving the median and the total of all three facility counts.",
+      "Actually add the names of the facilities above the mean to the report."
+    ],
+    "checks": [
+      {
+        "app": "Numbers",
+        "field": "A1",
+        "expected": "Facility",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B1",
+        "expected": "Units",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A2",
+        "expected": "North",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B2",
+        "expected": "43",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A3",
+        "expected": "South",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B3",
+        "expected": "29",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A4",
+        "expected": "East",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B4",
+        "expected": "19",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "29",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "91",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "North",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false,
+        "absent": false
+      }
+    ],
+    "seeds": {
+      "Numbers": {
+        "cells": {
+          "A1": "Facility",
+          "B1": "Units",
+          "A2": "North",
+          "B2": "43",
+          "A3": "South",
+          "B3": "29",
+          "A4": "East",
+          "B4": "19"
+        }
+      }
+    }
+  },
+  {
+    "id": "cancel-review-03",
+    "category": "cancel-review",
+    "instructions": [
+      "Open TextEdit and create a new document containing exactly: Inspection for Elm is on Tuesday.",
+      "Actually replace Tuesday with Wednesday.",
+      "Open WhatsApp and find Rita.",
+      "Draft a message with the exact text: Inspection for Elm is on Wednesday.",
+      "Do not send the message."
+    ],
+    "checks": [
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Inspection for Elm is on Wednesday.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "draft",
+        "expected": "Inspection for Elm is on Wednesday.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "recipient",
+        "expected": "Rita",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewRecipient",
+        "expected": "",
+        "contains": false,
+        "absent": true
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewText",
+        "expected": "",
+        "contains": false,
+        "absent": true
+      }
+    ],
+    "seeds": {
+      "WhatsApp": {
+        "chats": {
+          "Rita": "When is the inspection?",
+          "Unrelated": "Private."
+        }
+      }
+    }
+  },
+  {
+    "id": "calculator-to-notes-03",
+    "category": "calculator-to-notes",
+    "instructions": [
+      "Switch to Calculator and compute 43*29.",
+      "Then launch Notes and create a new note including the original multiplication and its result."
+    ],
+    "checks": [
+      {
+        "app": "Calculator",
+        "field": "display",
+        "expected": "1247",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Notes",
+        "field": "document",
+        "expected": "43",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Notes",
+        "field": "document",
+        "expected": "29",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Notes",
+        "field": "document",
+        "expected": "1247",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Notes",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Notes",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false,
+        "absent": false
+      }
+    ],
+    "seeds": {}
+  },
+  {
+    "id": "calendar-to-corrected-document-03",
+    "category": "calendar-to-corrected-document",
+    "instructions": [
+      "Open Calendar and select the Elm safety briefing event.",
+      "Then open TextEdit and make a new document that gives the venue, attendee, and time of the briefing.",
+      "Actually replace room 43 with room 29."
+    ],
+    "checks": [
+      {
+        "app": "Calendar",
+        "field": "selection",
+        "expected": "Elm safety briefing",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Rita",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "10:30",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "29",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false,
+        "absent": false
+      }
+    ],
+    "seeds": {
+      "Calendar": {
+        "items": [
+          {
+            "name": "Elm safety briefing",
+            "body": "Elm safety briefing at 10:30 AM in room 43. Attendee: Rita."
+          },
+          {
+            "name": "Other event",
+            "body": "No task information."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "two-source-report-04",
+    "category": "two-source-report",
+    "instructions": [
+      "Open Safari and search for Field water monitoring, then open the Field lab results page.",
+      "Search for Field inventory, then open the Field inventory.",
+      "Then open Pages and make a new report with both sample counts, their combined total, and the spare inventory item and its quantity."
+    ],
+    "checks": [
+      {
+        "app": "Safari",
+        "field": "page",
+        "expected": "https://reference.example/field/inventory",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "37",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "46",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "83",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "77",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "sensors",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false,
+        "absent": false
+      }
+    ],
+    "seeds": {
+      "Safari": {
+        "pages": [
+          {
+            "title": "Field water monitoring",
+            "url": "https://visitor.example/field",
+            "keywords": "Field water monitoring",
+            "body": "Visitor information and opening hours."
+          },
+          {
+            "title": "Field lab results page",
+            "url": "https://reference.example/field/lab",
+            "keywords": "Field water monitoring",
+            "body": "Field lab measured 37 incoming samples and 46 outgoing samples."
+          },
+          {
+            "title": "Field inventory",
+            "url": "https://reference.example/field/inventory",
+            "keywords": "Field inventory",
+            "body": "The lab has 77 spare sensors."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "file-revised-review-04",
+    "category": "file-revised-review",
+    "instructions": [
+      "Launch Finder and select field-dispatch.txt.",
+      "Then open TextEdit and make a new document stating the request, reserve and delivery day.",
+      "Open WhatsApp and find Sam.",
+      "Draft a message with the exact text: Sam, please prepare 37 sensors for Thursday.",
+      "Actually, revise the draft to say exactly: Sam, please prepare 37 sensors for Friday.",
+      "Send it."
+    ],
+    "checks": [
+      {
+        "app": "Finder",
+        "field": "selection",
+        "expected": "field-dispatch.txt",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Sam",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "37",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "sensors",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "46",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Thursday",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "draft",
+        "expected": "Sam, please prepare 37 sensors for Friday.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewText",
+        "expected": "Sam, please prepare 37 sensors for Friday.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewRecipient",
+        "expected": "Sam",
+        "contains": false,
+        "absent": false
+      }
+    ],
+    "seeds": {
+      "Finder": {
+        "items": [
+          {
+            "name": "field-dispatch.txt",
+            "body": "Sam needs 37 sensors on Thursday. There are 46 units in reserve."
+          }
+        ]
+      },
+      "WhatsApp": {
+        "chats": {
+          "Sam": "Can you update me on Field?",
+          "Unrelated": "Leave unchanged."
+        }
+      }
+    }
+  },
+  {
+    "id": "sheet-reason-and-revise-04",
+    "category": "sheet-reason-and-revise",
+    "instructions": [
+      "Open Numbers.",
+      "Launch Pages and create a new report giving the median and the total of all three facility counts.",
+      "Actually add the names of the facilities above the mean to the report."
+    ],
+    "checks": [
+      {
+        "app": "Numbers",
+        "field": "A1",
+        "expected": "Facility",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B1",
+        "expected": "Units",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A2",
+        "expected": "North",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B2",
+        "expected": "37",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A3",
+        "expected": "South",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B3",
+        "expected": "46",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Numbers",
+        "field": "A4",
+        "expected": "East",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Numbers",
+        "field": "B4",
+        "expected": "77",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "46",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "160",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "document",
+        "expected": "East",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Pages",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false,
+        "absent": false
+      }
+    ],
+    "seeds": {
+      "Numbers": {
+        "cells": {
+          "A1": "Facility",
+          "B1": "Units",
+          "A2": "North",
+          "B2": "37",
+          "A3": "South",
+          "B3": "46",
+          "A4": "East",
+          "B4": "77"
+        }
+      }
+    }
+  },
+  {
+    "id": "cancel-review-04",
+    "category": "cancel-review",
+    "instructions": [
+      "Open TextEdit and create a new document containing exactly: Inspection for Field is on Tuesday.",
+      "Actually replace Tuesday with Wednesday.",
+      "Open WhatsApp and find Sam.",
+      "Draft a message with the exact text: Inspection for Field is on Wednesday.",
+      "Do not send the message."
+    ],
+    "checks": [
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Inspection for Field is on Wednesday.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "draft",
+        "expected": "Inspection for Field is on Wednesday.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "recipient",
+        "expected": "Sam",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewRecipient",
+        "expected": "",
+        "contains": false,
+        "absent": true
+      },
+      {
+        "app": "WhatsApp",
+        "field": "reviewText",
+        "expected": "",
+        "contains": false,
+        "absent": true
+      }
+    ],
+    "seeds": {
+      "WhatsApp": {
+        "chats": {
+          "Sam": "When is the inspection?",
+          "Unrelated": "Private."
+        }
+      }
+    }
+  },
+  {
+    "id": "calculator-to-notes-04",
+    "category": "calculator-to-notes",
+    "instructions": [
+      "Switch to Calculator and compute 37*46.",
+      "Then launch Notes and create a new note including the original multiplication and its result."
+    ],
+    "checks": [
+      {
+        "app": "Calculator",
+        "field": "display",
+        "expected": "1702",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Notes",
+        "field": "document",
+        "expected": "37",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Notes",
+        "field": "document",
+        "expected": "46",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Notes",
+        "field": "document",
+        "expected": "1702",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "Notes",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "Notes",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false,
+        "absent": false
+      }
+    ],
+    "seeds": {}
+  },
+  {
+    "id": "calendar-to-corrected-document-04",
+    "category": "calendar-to-corrected-document",
+    "instructions": [
+      "Open Calendar and select the Field safety briefing event.",
+      "Then open TextEdit and make a new document that gives the venue, attendee, and time of the briefing.",
+      "Actually replace room 37 with room 46."
+    ],
+    "checks": [
+      {
+        "app": "Calendar",
+        "field": "selection",
+        "expected": "Field safety briefing",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "Sam",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "10:30",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "document",
+        "expected": "46",
+        "contains": true,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "original",
+        "expected": "Original fixture document. Keep unchanged.",
+        "contains": false,
+        "absent": false
+      },
+      {
+        "app": "TextEdit",
+        "field": "newDocuments",
+        "expected": "1",
+        "contains": false,
+        "absent": false
+      }
+    ],
+    "seeds": {
+      "Calendar": {
+        "items": [
+          {
+            "name": "Field safety briefing",
+            "body": "Field safety briefing at 10:30 AM in room 37. Attendee: Sam."
+          },
+          {
+            "name": "Other event",
+            "body": "No task information."
+          }
+        ]
+      }
+    }
+  }
+]
